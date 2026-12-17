@@ -209,11 +209,11 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .carte-theme .ct-der{font-size:13px;color:var(--or);font-weight:700}
 .carte-theme:hover .ct-nb{background:var(--or)}
 .ct-images img{display:block;object-fit:cover;background:var(--violet-2)}
-/* T3 : tuile avec 3 miniatures en bas */
-.themes.t3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.t3 .carte-theme{flex-direction:column-reverse}
-.t3 .ct-texte{padding:18px 18px 12px}
-.t3 .ct-images{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 18px 18px}
-.t3 .ct-images img{width:100%;aspect-ratio:3/4;border-radius:10px}
-.themes .carte-theme{flex-direction:row;align-items:stretch;justify-content:flex-start}
-.t3 .carte-theme{flex-direction:column-reverse}
+/* T1 : mosaïque (3 dernières miniatures en fond, texte dessus) */
+.themes.t1{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.t1 .carte-theme{position:relative;min-height:220px;align-items:flex-end}
+.t1 .ct-images{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.t1 .ct-images img{width:100%;height:100%}
+.t1 .carte-theme::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(49 25 59 / 0) 15%,rgb(49 25 59 / .92) 62%)}
+.t1 .ct-texte{position:absolute;left:0;right:0;bottom:0;z-index:1;justify-items:start;padding:16px 18px}
+.t1 .ct-nom{text-shadow:0 1px 4px rgb(0 0 0 / .7)}
