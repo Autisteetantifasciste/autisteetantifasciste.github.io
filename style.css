@@ -233,3 +233,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
   .haut .menu-deroulant{width:100%}
   .haut .sous-menu{display:none!important}
 }
+.choix-accueil{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){.choix-accueil{flex-direction:column}.choix-accueil .bouton{text-align:center;justify-content:center}}

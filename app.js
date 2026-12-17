@@ -202,6 +202,22 @@ for (const id of ['liste-themes', 'page-themes']) $(id).addEventListener('click'
   const t = b.dataset.theme;
   if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else location.hash = 'liste/' + encodeURIComponent(t);
 });
+/* Pages « Voir les années » et « Voir une durée » : une fiche par année ou par durée */
+const NOMS_DUREES = { '1':'Moins de 1 minute', '2':'De 1 à 3 minutes', '3':'De 3 à 10 minutes', '4':'Plus de 10 minutes' };
+function remplirGroupes(type){
+  let groupes;
+  if (type === 'annees') {
+    $('titre-groupes').textContent = 'Les années';
+    groupes = [...new Set(videos.map(v => v.annee).filter(Boolean))].sort().reverse()
+      .map(a => [a, videos.filter(v => v.annee === a), 'annee/' + a]);
+  } else {
+    $('titre-groupes').textContent = 'Les durées';
+    groupes = Object.keys(NOMS_DUREES).map(k => [NOMS_DUREES[k], videos.filter(v => v.groupe === k), 'duree/' + k]).filter(g => g[1].length);
+  }
+  $('nb-groupes').textContent = type === 'annees' ? 'Choisissez une année.' : 'Choisissez une durée.';
+  $('page-groupes').innerHTML = groupes.map(([n, l, lien]) => carte(n, l, `data-lien="${esc(lien)}"`)).join('');
+}
+$('page-groupes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.lien; });
 /* Page d'un thème : la liste de ses sous-thèmes */
 function remplirPageTheme(theme){
   const liste = videos.filter(v => v.themes.includes(theme));
@@ -240,15 +256,26 @@ $('barre-recherche').addEventListener('submit', e => {
 /* ----- Pages : #accueil et #videos ----- */
 function route(){
   let nom = location.hash.slice(1), theme = '';
-  let sous = '';
+  let sous = '', filtre = null;
   if (nom.startsWith('theme/')) { theme = decodeURIComponent(nom.slice(6)); nom = 'theme'; }
+  else if (nom.startsWith('annee/') || nom.startsWith('duree/')) { const [k, val] = nom.split('/'); filtre = { [k]: decodeURIComponent(val || '') }; nom = 'liste'; }
   else if (nom.startsWith('liste/')) { const m = nom.slice(6).split('/'); theme = decodeURIComponent(m[0] || ''); sous = decodeURIComponent(m[1] || ''); nom = 'liste'; }
-  if (!['accueil','videos','themes','conferences','contact','theme','liste'].includes(nom)) nom = 'accueil';
+  if (!['accueil','videos','themes','annees','durees','conferences','contact','theme','liste'].includes(nom)) nom = 'accueil';
   // Page « liste seule » (clic sur un sous-thème) : seulement les vidéos, sans la recherche ni les filtres
   const seule = nom === 'liste';
   $('vue-videos').classList.toggle('liste-seule', seule);
   $('retour-liste').hidden = !seule;
-  if (seule) {
+  if (seule && filtre) {
+    const annee = filtre.annee || '', duree = filtre.duree || '';
+    $('titre-videos').textContent = annee ? 'Vidéos de ' + annee : (NOMS_DUREES[duree] || '');
+    $('retour-liste').querySelector('a').href = annee ? '#annees' : '#durees';
+    $('retour-liste').querySelector('a').textContent = annee ? '← Retour aux années' : '← Retour aux durées';
+    if (videos.length) {
+      Object.assign(etat, { mot:'', theme:'', sous:'', annee, duree });
+      $('f-mot').value = ''; $('f-theme').value = ''; $('f-annee').value = annee; $('f-duree').value = duree;
+      majSousThemes(); afficher();
+    }
+  } else if (seule) {
     $('titre-videos').textContent = sous || theme;
     const aSous = videos.length && sousThemesDe(theme).length;
     $('retour-liste').querySelector('a').href = aSous ? '#theme/' + encodeURIComponent(theme) : '#accueil';
@@ -267,6 +294,8 @@ function route(){
   $('vue-videos').hidden = !accueilEtVideos && !seule;
   $('vue-theme').hidden = nom !== 'theme';
   $('vue-themes').hidden = nom !== 'themes';
+  if ((nom === 'annees' || nom === 'durees') && videos.length) remplirGroupes(nom);
+  $('vue-groupes').hidden = nom !== 'annees' && nom !== 'durees';
   $('vue-conferences').hidden = nom !== 'conferences';
   $('vue-contact').hidden = nom !== 'contact';
   for (const n of ['accueil','videos','themes','conferences','contact']){
@@ -310,7 +339,7 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
   const pres = videos.find(v => v.numero === VIDEO_ACCUEIL);
   if (pres) preparerLecteur($('lecteur-accueil'), pres);
   if (location.hash === '#videos') $('vue-videos').scrollIntoView();
-  if (location.hash.startsWith('#theme/') || location.hash.startsWith('#liste/')) route();
+  if (/^#(theme\/|liste\/|annee\/|duree\/|annees$|durees$)/.test(location.hash)) route();
 }).catch(() => {
   $('compte').textContent = "La liste des vidéos n'a pas pu être chargée. Réessayez plus tard.";
 });
