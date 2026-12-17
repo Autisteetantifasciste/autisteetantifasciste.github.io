@@ -265,3 +265,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .reseaux-cote svg{width:24px!important;height:24px!important}
 .haut .loupe{margin-left:auto!important}
 @media(max-width:640px){.reseaux.reseaux-cote{right:4px;bottom:12px;gap:0}.reseaux-cote a{width:36px;height:36px}.reseaux-cote svg{width:22px!important;height:22px!important}}
+/* Téléphone : bande libre à droite pour la colonne des réseaux (elle ne couvre plus les fiches) */
+@media(max-width:640px){main{padding-right:46px}.bas{padding-right:46px}.reseaux.reseaux-cote{right:2px}}
