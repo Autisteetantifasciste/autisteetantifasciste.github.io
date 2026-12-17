@@ -243,3 +243,7 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .filtres .bouton,.filtres button{background:var(--clair);color:var(--violet);border-color:var(--clair)}
 .filtres .bouton:hover,.filtres button:hover,.filtres .bouton:focus-visible,.filtres button:focus-visible{background:var(--or);border-color:var(--or);color:var(--violet)}
 .filtres select.actif,.filtres input.actif{border-color:var(--or)}
+/* Playlists */
+.bloc-playlists h3{font:700 24px/1.2 "Comic Neue","Atkinson",sans-serif;color:#fff;margin:18px 0 12px}
+.bloc-playlists .themes{margin-bottom:10px}
+.vue-playlist .filtres{display:none!important}

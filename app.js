@@ -148,6 +148,7 @@ function majSousThemes(){
   $('f-sous-theme').value = etat.sous;
 }
 function filtrer(){
+  if (etat.playlist) return etat.playlist.numeros.map(n => videos.find(v => v.numero === n)).filter(Boolean);
   const mots = simple(etat.mot).split(/\s+/).filter(Boolean);
   return videos.filter(v =>
     mots.every(m => v.texte.includes(m)) &&
@@ -165,7 +166,7 @@ function afficher(){
       <span class="vignette"><img src="miniatures/${esc(v.numero)}.jpg" alt="" loading="lazy" width="320" height="427" onerror="this.onerror=null;this.src='logo.png'"><span class="duree">${esc(texteDuree(v.s))}</span></span>
       <span class="corps">
         <span class="titre">${esc(v.titre || 'Vidéo du ' + texteDate(v.date))}</span>
-        <span class="meta">${esc(texteDate(v.date))}</span>
+        <span class="meta">${etat.playlist ? 'Partie ' + (i + 1) + ' · ' : ''}${esc(texteDate(v.date))}</span>
         <span class="etiquettes">${v.themes.map(t => `<span class="pastille">${esc(t)}</span>`).join('')}</span>
       </span></button></li>`).join('');
   $('b-ordre').textContent = etat.recent ? "Ordre : plus récentes d'abord" : "Ordre : plus anciennes d'abord";
@@ -265,13 +266,24 @@ function route(){
   let sous = '', filtre = null;
   if (nom.startsWith('theme/')) { theme = decodeURIComponent(nom.slice(6)); nom = 'theme'; }
   else if (nom.startsWith('annee/') || nom.startsWith('duree/')) { const [k, val] = nom.split('/'); filtre = { [k]: decodeURIComponent(val || '') }; nom = 'liste'; }
+  else if (nom.startsWith('playlist/')) { filtre = { playlist: nom.slice(9) }; nom = 'liste'; }
   else if (nom.startsWith('liste/')) { const m = nom.slice(6).split('/'); theme = decodeURIComponent(m[0] || ''); sous = decodeURIComponent(m[1] || ''); nom = 'liste'; }
   if (!['accueil','videos','themes','annees','durees','conferences','contact','theme','liste'].includes(nom)) nom = 'accueil';
   // Page « liste seule » (clic sur un sous-thème) : seulement les vidéos, sans la recherche ni les filtres
   const seule = nom === 'liste';
   $('vue-videos').classList.toggle('liste-seule', seule);
   $('retour-liste').hidden = !seule;
-  if (seule && filtre) {
+  if (etat.playlist && !(filtre && filtre.playlist)) { etat.playlist = null; if (videos.length) afficher(); }
+  etat.playlist = null;
+  $('bloc-playlists').hidden = true;
+  $('vue-videos').classList.toggle('vue-playlist', !!(filtre && filtre.playlist));
+  if (seule && filtre && filtre.playlist) {
+    const p = playlists[+filtre.playlist];
+    $('titre-videos').textContent = p ? p.nom : 'Playlist';
+    $('retour-liste').querySelector('a').href = derniereListe;
+    $('retour-liste').querySelector('a').textContent = '← Retour';
+    if (p && videos.length) { etat.playlist = p; afficher(); }
+  } else if (seule && filtre) {
     const annee = filtre.annee || '', duree = filtre.duree || '';
     $('titre-videos').textContent = annee ? 'Vidéos de ' + annee : (NOMS_DUREES[duree] || '');
     $('retour-liste').querySelector('a').href = annee ? '#annees' : '#durees';
@@ -289,8 +301,9 @@ function route(){
     if (videos.length) {
       Object.assign(etat, { mot:'', theme, sous, annee:'', duree:'' });
       $('f-mot').value = ''; $('f-theme').value = theme; $('f-annee').value = ''; $('f-duree').value = '';
-      majSousThemes(); afficher();
+      majSousThemes(); afficher(); majPlaylists(theme, sous);
     }
+    derniereListe = location.hash;
   } else $('titre-videos').textContent = 'Toutes les vidéos';
   if (nom === 'theme' && videos.length) {
     if (!videos.some(v => v.themes.includes(theme))) nom = 'accueil'; else remplirPageTheme(theme);
@@ -326,6 +339,19 @@ addEventListener('claude:export', e => e.detail.setRows('#grille', affichees.map
   'Titre': v.titre, 'Date': v.date, 'Durée': texteDuree(v.s), 'Thème': v.theme, 'Sous-thème': v.sous_theme, 'Lien': lienPropre(v.lien)
 }))));
 
+/* ----- Playlists (séries et vidéos en plusieurs parties), lues dans playlists.csv ----- */
+let playlists = [];
+function playlistsDe(theme, sous){
+  return playlists.map((p, i) => ({ p, i, liste: p.numeros.map(n => videos.find(v => v.numero === n)).filter(Boolean) }))
+    .filter(o => o.liste.some(v => v.themes.includes(theme) && (!sous || v.sousPaires.some(x => x.t === theme && x.s === sous))));
+}
+function majPlaylists(theme, sous){
+  const trouvees = theme ? playlistsDe(theme, sous) : [];
+  $('bloc-playlists').hidden = !trouvees.length;
+  $('liste-playlists').innerHTML = trouvees.map(o => carte(o.p.nom, o.liste, `data-playlist="${o.i}"`)).join('');
+}
+$('liste-playlists').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = 'playlist/' + b.dataset.playlist; });
+let derniereListe = '#accueil';
 /* ----- Démarrage ----- */
 route();
 $('compte').textContent = 'Chargement de la liste…';
@@ -345,7 +371,10 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
   const pres = videos.find(v => v.numero === VIDEO_ACCUEIL);
   if (pres) preparerLecteur($('lecteur-accueil'), pres);
   if (location.hash === '#videos') $('vue-videos').scrollIntoView();
-  if (/^#(theme\/|liste\/|annee\/|duree\/|annees$|durees$)/.test(location.hash)) route();
+  fetch('playlists.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '').then(t => {
+    playlists = t ? lireCSV(t).filter(p => p.nom && p.numeros).map(p => ({ nom: p.nom.trim(), numeros: p.numeros.trim().split(/\s+/) })) : [];
+    if (/^#(theme\/|liste\/|annee\/|duree\/|playlist\/|annees$|durees$)/.test(location.hash)) route();
+  });
 }).catch(() => {
   $('compte').textContent = "La liste des vidéos n'a pas pu être chargée. Réessayez plus tard.";
 });
