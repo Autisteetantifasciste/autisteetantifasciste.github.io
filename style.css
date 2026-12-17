@@ -267,3 +267,6 @@ main a:not(.bouton):not([class]){color:var(--or)}
 @media(max-width:640px){.reseaux.reseaux-cote{right:4px;bottom:12px;gap:0}.reseaux-cote a{width:36px;height:36px}.reseaux-cote svg{width:22px!important;height:22px!important}}
 /* Téléphone : bande libre à droite pour la colonne des réseaux (elle ne couvre plus les fiches) */
 @media(max-width:640px){main{padding-right:46px}.bas{padding-right:46px}.reseaux.reseaux-cote{right:2px}}
+.b-defil{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;background:none;color:#fbf6fc;cursor:pointer;filter:drop-shadow(0 1px 3px rgb(0 0 0 / .7))}
+.b-defil:hover,.b-defil:focus-visible{color:var(--or)}
+@media(max-width:640px){.b-defil{width:36px;height:34px}}

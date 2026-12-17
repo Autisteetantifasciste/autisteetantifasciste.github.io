@@ -249,6 +249,14 @@ $('b-voir-plus').addEventListener('click', () => {
   $('bio-suite').hidden = !ouvrir; $('b-voir-plus').setAttribute('aria-expanded', ouvrir);
   $('b-voir-plus').textContent = ouvrir ? 'Voir moins ▴' : 'Voir plus ▾';
 });
+/* Flèches de la colonne de droite : tout en haut / tout en bas de la page */
+const doux = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+$('b-haut').addEventListener('click', () => window.scrollTo({ top: 0, behavior: doux() }));
+// La page peut s'allonger pendant le défilement (miniatures chargées au fur et à mesure) : on recommence jusqu'au vrai bas
+$('b-bas').addEventListener('click', () => {
+  const enBas = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' });
+  enBas(); [200, 600, 1200].forEach(t => setTimeout(enBas, t));
+});
 /* Bouton « Menu » (téléphone) : ouvre ou ferme la liste des pages */
 function fermerMenu(){ document.querySelector('.haut').classList.remove('menu-ouvert'); $('b-menu').setAttribute('aria-expanded', 'false'); }
 $('b-menu').addEventListener('click', () => {
