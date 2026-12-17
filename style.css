@@ -178,7 +178,7 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .sm-nb{opacity:.75;font-weight:400}
 .retour{color:var(--or);font-weight:700;text-decoration:none}.retour:hover{text-decoration:underline}.tout-theme{margin-top:24px}#b-tout-theme{background:var(--or);color:var(--violet)}
 .t-nb{flex:none;white-space:nowrap}.t-nom{min-width:0}
-.liste-seule .filtres{display:none}#vue-videos.liste-seule{margin-top:0}
+#vue-videos.liste-seule{display:flex;flex-direction:column}.liste-seule .filtres{order:99;margin-top:28px}#vue-videos.liste-seule{margin-top:0}
 /* Sous-menu des sous-thèmes, au survol d'un thème du menu */
 .sous-menu{overflow:visible;max-height:none}
 .sous-menu li{position:relative}

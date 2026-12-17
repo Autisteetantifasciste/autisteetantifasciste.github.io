@@ -183,7 +183,7 @@ $('sous-menu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   b.blur(); const t = b.dataset.theme;
   if (b.dataset.sous) { location.hash = 'liste/' + encodeURIComponent(t) + '/' + encodeURIComponent(b.dataset.sous); return; }
-  if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else voirVideos(t);
+  if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else location.hash = 'liste/' + encodeURIComponent(t);
 });
 function voirVideos(theme, sous){
   Object.assign(etat, { mot:'', theme, sous: sous || '', annee:'', duree:'' });
@@ -198,7 +198,7 @@ function sousThemesDe(theme){
 $('liste-themes').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = b.dataset.theme;
-  if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else voirVideos(t);
+  if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else location.hash = 'liste/' + encodeURIComponent(t);
 });
 /* Page d'un thème : la liste de ses sous-thèmes */
 function remplirPageTheme(theme){
@@ -240,8 +240,9 @@ function route(){
   $('retour-liste').hidden = !seule;
   if (seule) {
     $('titre-videos').textContent = sous || theme;
-    $('retour-liste').querySelector('a').href = '#theme/' + encodeURIComponent(theme);
-    $('retour-liste').querySelector('a').textContent = '← Retour à « ' + theme + ' »';
+    const aSous = videos.length && sousThemesDe(theme).length;
+    $('retour-liste').querySelector('a').href = aSous ? '#theme/' + encodeURIComponent(theme) : '#accueil';
+    $('retour-liste').querySelector('a').textContent = aSous ? '← Retour à « ' + theme + ' »' : "← Retour à l'accueil";
     if (videos.length) {
       Object.assign(etat, { mot:'', theme, sous, annee:'', duree:'' });
       $('f-mot').value = ''; $('f-theme').value = theme; $('f-annee').value = ''; $('f-duree').value = '';
