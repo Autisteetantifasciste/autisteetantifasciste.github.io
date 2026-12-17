@@ -237,3 +237,9 @@ main a:not(.bouton):not([class]){color:var(--or)}
 @media(max-width:640px){.choix-accueil{flex-direction:column}.choix-accueil .bouton{text-align:center;justify-content:center}}
 .voir-plus{display:inline-block;margin:0 0 14px;padding:6px 16px;border:0;border-radius:18px;background:var(--clair);color:var(--violet);font:700 15px "Atkinson",sans-serif;cursor:pointer}
 .voir-plus:hover,.voir-plus:focus-visible{background:var(--or)}
+/* Cadre des filtres en violet foncé (comme les fiches) */
+.filtres{background:var(--violet);color:#fbf6fc;box-shadow:var(--ombre)}
+.filtres label{color:#fbf6fc}
+.filtres .bouton,.filtres button{background:var(--clair);color:var(--violet);border-color:var(--clair)}
+.filtres .bouton:hover,.filtres button:hover,.filtres .bouton:focus-visible,.filtres button:focus-visible{background:var(--or);border-color:var(--or);color:var(--violet)}
+.filtres select.actif,.filtres input.actif{border-color:var(--or)}
