@@ -249,3 +249,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .vue-playlist .filtres{display:none!important}
 .lien-theme{cursor:pointer;transition:background .15s}
 .lien-theme:hover{background:var(--or);text-decoration:underline}
+.recherche-theme{margin-top:28px;display:flex;flex-wrap:wrap;align-items:end}.recherche-theme label{flex:1 1 260px}
+.recherche-theme .bouton{justify-self:start}

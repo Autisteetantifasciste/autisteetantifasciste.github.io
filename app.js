@@ -235,6 +235,11 @@ function remplirPageTheme(theme){
   $('b-tout-theme').dataset.theme = theme;
 }
 $('liste-sous').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = 'liste/' + encodeURIComponent(b.dataset.theme) + '/' + encodeURIComponent(b.dataset.sous); });
+let motEnAttente = '';
+$('recherche-theme').addEventListener('submit', e => {
+  e.preventDefault(); motEnAttente = $('rt-mot').value.trim(); $('rt-mot').value = '';
+  location.hash = 'liste/' + encodeURIComponent($('b-tout-theme').dataset.theme);
+});
 $('b-tout-theme').addEventListener('click', e => { location.hash = 'liste/' + encodeURIComponent(e.currentTarget.dataset.theme); });
 
 /* ----- Loupe du menu : recherche depuis n'importe quelle page ----- */
@@ -306,8 +311,9 @@ function route(){
     $('retour-liste').querySelector('a').href = aSous ? '#theme/' + encodeURIComponent(theme) : '#accueil';
     $('retour-liste').querySelector('a').textContent = aSous ? '← Retour à « ' + theme + ' »' : "← Retour à l'accueil";
     if (videos.length) {
-      Object.assign(etat, { mot:'', theme, sous, annee:'', duree:'' });
-      $('f-mot').value = ''; $('f-theme').value = theme; $('f-annee').value = ''; $('f-duree').value = '';
+      const mot = motEnAttente; motEnAttente = '';
+      Object.assign(etat, { mot, theme, sous, annee:'', duree:'' });
+      $('f-mot').value = mot; $('f-theme').value = theme; $('f-annee').value = ''; $('f-duree').value = '';
       majSousThemes(); afficher(); majPlaylists(theme, sous);
     }
     derniereListe = location.hash;

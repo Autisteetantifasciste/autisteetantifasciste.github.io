@@ -119,6 +119,12 @@
     <p id="nb-theme" class="chapeau"></p>
     <ul id="liste-sous" class="themes t1"></ul>
     <p class="tout-theme"><button type="button" id="b-tout-theme" class="bouton">Voir toutes les vidéos de ce thème</button></p>
+    <form id="recherche-theme" class="filtres recherche-theme" role="search">
+      <label for="rt-mot">Rechercher une vidéo dans ce thème
+        <input type="search" id="rt-mot" placeholder="Exemple : MDPH, masking, Creuse…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button type="submit" class="bouton">Chercher</button>
+    </form>
   </section>
   <section id="vue-conferences" aria-labelledby="titre-conferences" hidden>
     <h1 id="titre-conferences">Conférences</h1>
