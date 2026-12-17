@@ -135,6 +135,8 @@ function remplirFiltres(){
       (sous.length ? `<ul class="sous-menu-2">${sous.map(([s, l]) => `<li><button type="button" data-theme="${esc(n)}" data-sous="${esc(s)}">${esc(s)} <span class="sm-nb">${l.length}</span></button></li>`).join('')}</ul>` : '') + '</li>';
   }).join('');
   $('liste-themes').innerHTML = themes.map(([n, k]) => carte(n, videos.filter(v => v.themes.includes(n)), `data-theme="${esc(n)}"`)).join('');
+  $('page-themes').innerHTML = $('liste-themes').innerHTML;
+  $('nb-themes').textContent = themes.length + ' thèmes. Choisissez un thème.';
   const annees = [...new Set(videos.map(v => v.annee).filter(Boolean))].sort().reverse();
   $('f-annee').innerHTML = '<option value="">Toutes les années</option>' + annees.map(a => `<option>${esc(a)}</option>`).join('');
 }
@@ -195,7 +197,7 @@ function sousThemesDe(theme){
   videos.forEach(v => v.sousPaires.forEach(p => { if (p.t === theme) { if (!c.has(p.s)) c.set(p.s, []); c.get(p.s).push(v); } }));
   return [...c].sort((a, b) => (a[0] === 'Autre') - (b[0] === 'Autre') || b[1].length - a[1].length || a[0].localeCompare(b[0], 'fr'));
 }
-$('liste-themes').addEventListener('click', e => {
+for (const id of ['liste-themes', 'page-themes']) $(id).addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = b.dataset.theme;
   if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else location.hash = 'liste/' + encodeURIComponent(t);
@@ -233,7 +235,7 @@ function route(){
   let sous = '';
   if (nom.startsWith('theme/')) { theme = decodeURIComponent(nom.slice(6)); nom = 'theme'; }
   else if (nom.startsWith('liste/')) { const m = nom.slice(6).split('/'); theme = decodeURIComponent(m[0] || ''); sous = decodeURIComponent(m[1] || ''); nom = 'liste'; }
-  if (!['accueil','videos','conferences','contact','theme','liste'].includes(nom)) nom = 'accueil';
+  if (!['accueil','videos','themes','conferences','contact','theme','liste'].includes(nom)) nom = 'accueil';
   // Page « liste seule » (clic sur un sous-thème) : seulement les vidéos, sans la recherche ni les filtres
   const seule = nom === 'liste';
   $('vue-videos').classList.toggle('liste-seule', seule);
@@ -256,9 +258,10 @@ function route(){
   $('vue-accueil').hidden = !accueilEtVideos;
   $('vue-videos').hidden = !accueilEtVideos && !seule;
   $('vue-theme').hidden = nom !== 'theme';
+  $('vue-themes').hidden = nom !== 'themes';
   $('vue-conferences').hidden = nom !== 'conferences';
   $('vue-contact').hidden = nom !== 'contact';
-  for (const n of ['accueil','videos','conferences','contact']){
+  for (const n of ['accueil','videos','themes','conferences','contact']){
     if (n === nom) $('nav-' + n).setAttribute('aria-current', 'page'); else $('nav-' + n).removeAttribute('aria-current');
   }
   if (nom === 'videos') $('vue-videos').scrollIntoView(); else window.scrollTo(0, 0);
