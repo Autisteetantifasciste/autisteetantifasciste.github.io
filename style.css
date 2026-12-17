@@ -235,3 +235,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
 }
 .choix-accueil{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){.choix-accueil{flex-direction:column}.choix-accueil .bouton{text-align:center;justify-content:center}}
+.voir-plus{display:inline-block;margin:0 0 14px;padding:6px 16px;border:0;border-radius:18px;background:var(--clair);color:var(--violet);font:700 15px "Atkinson",sans-serif;cursor:pointer}
+.voir-plus:hover,.voir-plus:focus-visible{background:var(--or)}

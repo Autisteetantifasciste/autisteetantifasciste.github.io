@@ -230,6 +230,12 @@ $('liste-sous').addEventListener('click', e => { const b = e.target.closest('but
 $('b-tout-theme').addEventListener('click', e => { location.hash = 'liste/' + encodeURIComponent(e.currentTarget.dataset.theme); });
 
 /* ----- Loupe du menu : recherche depuis n'importe quelle page ----- */
+/* « Voir plus » : affiche ou cache la suite de la présentation */
+$('b-voir-plus').addEventListener('click', () => {
+  const ouvrir = $('bio-suite').hidden;
+  $('bio-suite').hidden = !ouvrir; $('b-voir-plus').setAttribute('aria-expanded', ouvrir);
+  $('b-voir-plus').textContent = ouvrir ? 'Voir moins ▴' : 'Voir plus ▾';
+});
 /* Bouton « Menu » (téléphone) : ouvre ou ferme la liste des pages */
 function fermerMenu(){ document.querySelector('.haut').classList.remove('menu-ouvert'); $('b-menu').setAttribute('aria-expanded', 'false'); }
 $('b-menu').addEventListener('click', () => {
