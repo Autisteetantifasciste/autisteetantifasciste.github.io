@@ -1,0 +1,181 @@
+@font-face{font-family:"Atkinson";src:url(polices/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(polices/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Comic Neue";src:url(polices/comic-neue-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --blanc:#ffffff;
+  --noir:#16101b;
+  --gris:#3d3344;        /* texte secondaire sur blanc */
+  --fond:#a8a0b6;        /* mauve cendré choisi par Savannah */
+  --clair:#a8a0b6;       /* mauve cendré : zones de réglage, tarifs */
+  --violet:#31193b;      /* violet foncé du logo : fiches */
+  --violet-2:#4a2c58;
+  --violet-3:#6a4579;
+  --texte-fiche:#ffffff;
+  --texte-fiche-2:#e4d9e8;
+  --or:#e2c46a;          /* jaune/or du logo, éclairci */
+  --lien:#55206d;
+  --ombre:0 2px 4px rgb(49 25 59 / .10), 0 10px 24px rgb(49 25 59 / .18);
+  --ombre-forte:0 4px 8px rgb(49 25 59 / .14), 0 18px 40px rgb(49 25 59 / .28);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--fond);color:var(--noir);font:17px/1.6 "Atkinson",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lien)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--violet-3);outline-offset:3px}
+h1,h2{font-family:"Comic Neue","Atkinson",sans-serif;font-weight:700;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(34px,6.5vw,56px)}
+h2{font-size:clamp(24px,3.4vw,30px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+#apercu{background:var(--or);color:var(--noir);text-align:center;padding:6px 12px;font-weight:700;font-size:15px}
+
+/* ----- Barre du haut ----- */
+.haut{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px max(16px,calc((100% - 1240px)/2));background:var(--violet);color:var(--blanc);box-shadow:0 6px 18px rgb(49 25 59 / .25)}
+.haut nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.haut nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;color:var(--blanc);text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;transition:background .15s,color .15s}
+.haut nav a:hover{background:var(--fond);color:var(--violet)}
+.haut nav a[aria-current=page]{background:var(--or);color:var(--violet)}
+.haut nav a[aria-current=page]:hover{background:var(--fond)}
+.haut a:focus-visible,.haut button:focus-visible{outline-color:var(--or)}
+.loupe{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:23px;border:2px solid var(--or);background:transparent;color:var(--or);cursor:pointer;transition:background .15s,color .15s}
+.loupe:hover{background:var(--fond);color:var(--violet);border-color:var(--fond)}
+.loupe[aria-expanded=true]{background:var(--or);color:var(--violet)}
+.barre-recherche{flex-basis:100%;display:grid;gap:4px;padding:6px 0 4px;font-weight:700}
+.barre-recherche .ligne{display:flex;gap:8px}
+.barre-recherche input{flex:1;border-color:var(--or)}
+.barre-recherche .bouton{background:var(--or);color:var(--violet)}
+@media(max-width:640px){.haut nav{flex:1}.haut nav a{padding:0 11px;font-size:15px}}
+
+main{max-width:1240px;margin:0 auto;padding:28px 16px 56px}
+
+/* ----- Boutons ----- */
+.bouton,.bouton-2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:24px;font:700 17px "Atkinson",sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.bouton{background:var(--violet);color:var(--blanc);box-shadow:var(--ombre)}
+.bouton:hover{transform:translateY(-2px);box-shadow:var(--ombre-forte)}
+.bouton-2{background:var(--clair);color:var(--violet);border-color:var(--violet)}
+.bouton-2:hover{background:var(--fond)}
+
+/* ----- Champs ----- */
+input[type=search],select{min-height:48px;font:16px "Atkinson",sans-serif;padding:0 12px;border-radius:12px;border:2px solid #d9cde0;background:var(--blanc);color:var(--noir)}
+input::placeholder{color:#8a7d91}
+.filtres select.actif,.filtres input.actif{border-color:var(--violet);background:#fbf8fc}
+
+/* ----- Accueil ----- */
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:48px;align-items:start}
+.duo{display:flex;justify-content:center;margin-bottom:20px}
+.grand-logo{width:260px;height:260px;display:block;border-radius:50%;box-shadow:var(--ombre-forte)}
+.photo{height:270px;width:auto;display:block}
+.intro-texte h1{position:relative;padding-bottom:14px}
+.intro-texte h1::after{content:"";position:absolute;left:0;bottom:0;width:96px;height:6px;border-radius:3px;background:var(--or)}
+.intro-texte p{max-width:60ch;color:var(--gris);font-size:18px}
+.intro-video{background:var(--violet);color:var(--texte-fiche);border-radius:22px;padding:18px;box-shadow:var(--ombre-forte)}
+.intro-video h2{color:var(--blanc)}
+.intro-video .lecteur .note{color:var(--texte-fiche-2)}
+.intro-video .lecteur .demarrer img{max-height:520px;object-fit:cover}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:28px}.grand-logo{width:200px;height:200px}.photo{height:220px}}
+
+.sous-titre{margin-top:56px}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.themes button{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;padding:0;border-radius:18px;border:0;background:var(--violet);color:var(--texte-fiche);font:14px/1.4 "Atkinson",sans-serif;cursor:pointer;overflow:hidden;box-shadow:var(--ombre);transition:transform .18s,box-shadow .18s}
+.themes button:hover{transform:translateY(-4px);box-shadow:var(--ombre-forte)}
+.t-bandeau{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;background:linear-gradient(180deg,#ecd27e,var(--or));color:var(--violet);box-shadow:inset 0 1px 0 rgb(255 255 255 / .6),0 4px 10px rgb(0 0 0 / .35);position:relative;z-index:1}
+.t-nom{font-family:"Comic Neue","Atkinson",sans-serif;font-weight:700;font-size:21px;line-height:1.15}
+.t-nb{font-weight:700;font-size:14px;white-space:nowrap}
+.t-bas{display:flex;gap:12px;align-items:center;padding:12px 14px 14px}
+.themes button:hover .t-bandeau,.themes button:focus-visible .t-bandeau{background:var(--fond)}
+.t-bandeau{transition:background .15s}
+.themes img{width:60px;height:80px;flex:none;object-fit:cover;display:block;border-radius:8px;background:var(--violet-2)}
+.t-corps{display:grid;gap:2px}
+.t-der-lab{font-size:12px;text-transform:none;color:var(--or);font-weight:700}
+.t-der{font-size:13px;color:var(--texte-fiche-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t-date{color:var(--texte-fiche-2);font-size:12px}
+
+/* ----- Page vidéos ----- */
+#vue-videos{margin-top:56px;padding-top:8px}
+.grand-titre{font-size:clamp(30px,5vw,44px)}
+.filtres{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;background:var(--clair);padding:18px;border-radius:20px}
+.filtres label{display:grid;gap:4px;font-weight:700}
+.recherche{grid-column:1/-1}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.compte{font-size:22px;font-weight:700;margin:26px 0 14px}
+
+.grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px}
+.fiche{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--violet);color:var(--texte-fiche);font:15px/1.4 "Atkinson",sans-serif;cursor:pointer;box-shadow:var(--ombre);transition:transform .18s,box-shadow .18s}
+.fiche:hover{transform:translateY(-4px);box-shadow:var(--ombre-forte)}
+.fiche img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--violet-2)}
+.fiche .corps{padding:12px;display:grid;gap:6px}
+.fiche .titre{font-weight:700;font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fiche .meta{color:var(--texte-fiche-2)}
+.fiche .theme{color:var(--or);font-weight:700}
+
+/* ----- Fenêtre vidéo ----- */
+dialog{width:min(560px,100%);max-height:100dvh;margin:auto;padding:18px;border:0;border-radius:20px;background:var(--fond);color:var(--noir);box-shadow:var(--ombre-forte)}
+dialog::backdrop{background:rgb(22 16 27 / .7)}
+.fenetre-haut{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.fenetre-haut h2{font-size:22px}
+.infos{color:var(--gris);margin:0 0 12px}
+.lecteur{min-height:200px}
+.lecteur .demarrer{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#000}
+.lecteur .demarrer img{display:block;width:100%;max-height:70vh;object-fit:contain}
+.lecteur .demarrer span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--or);color:var(--violet);font:700 18px "Atkinson",sans-serif;padding:12px 22px;border-radius:28px;white-space:nowrap;box-shadow:var(--ombre)}
+.lecteur .note{font-size:15px;color:var(--gris)}
+.lecteur iframe{max-width:100%!important;min-width:0!important}
+.liens a{display:inline-flex;min-height:44px;align-items:center;margin-right:16px}
+
+/* ----- Conférences et contact ----- */
+.chapeau{font-size:19px;color:var(--gris);max-width:62ch}
+.conf,.contact{background:var(--violet);color:var(--texte-fiche);border-radius:20px;padding:22px;margin:18px 0;max-width:860px;box-shadow:var(--ombre)}
+.conf h2,.contact h2{color:var(--blanc)}
+.conf .infos,.conf .note{color:var(--texte-fiche-2)}
+.conf a,.contact a:not(.bouton){color:var(--or)}
+.conf .bouton,.contact .bouton{background:var(--or);color:var(--violet)}
+.tarifs{background:var(--clair);border-left:6px solid var(--or);border-radius:16px;padding:20px 22px;margin:18px 0;max-width:860px}
+.tarifs ul{margin:0;padding-left:20px}
+.tarifs li{margin:4px 0}
+.conf p{max-width:70ch}
+.lecteur-yt .demarrer{display:inline-flex}
+.lecteur-yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block}
+.boutons-contact{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.boutons-contact .bouton{width:100%}
+.adresse{overflow-wrap:anywhere;user-select:all}
+
+.bas{background:var(--violet);color:var(--texte-fiche-2);padding:24px max(16px,calc((100% - 1240px)/2));font-size:15px;margin-top:24px}
+.bas a{color:var(--or)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#vue-videos{scroll-margin-top:80px}
+#titre-accueil{text-align:center}
+#titre-accueil::after{left:50%;transform:translateX(-50%)}
+.etiquette{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.5;background:var(--violet);color:var(--fond);padding:2px 8px 6px;border-radius:12px;box-shadow:0 6px 16px rgb(49 25 59 / .35)}
+#titre-accueil{margin-bottom:24px}
+/* Fond repris du logo original (dégradé flou) : texte clair */
+body{background:#5a3456 url(fond.jpg) center/cover fixed;color:#fbf6fc}
+main a:not(.bouton):not([class]){color:var(--or)}
+.intro-texte p,.chapeau{color:#efe6f2}
+.filtres,.tarifs{color:var(--noir)}.tarifs a{color:var(--lien)}
+/* 17h57 : couleurs inversées (violet clair par défaut, or au survol) */
+.haut nav a{background:var(--fond);color:var(--violet)}
+.haut nav a:hover,.haut nav a:focus-visible,.haut nav a[aria-current=page],.haut nav a[aria-current=page]:hover{background:var(--or);color:var(--violet)}
+.haut nav{display:flex;flex-wrap:wrap;gap:8px}
+.loupe{background:var(--fond);color:var(--violet);border-color:var(--fond)}
+.loupe:hover,.loupe[aria-expanded=true]{background:var(--or);color:var(--violet);border-color:var(--or)}
+.t-bandeau{background:linear-gradient(180deg,#bdb6c9,var(--fond))}
+.themes button:hover .t-bandeau,.themes button:focus-visible .t-bandeau{background:linear-gradient(180deg,#ecd27e,var(--or))}
+.themes .t-der-lab{display:block;text-align:left;padding:0 14px 12px;margin-top:-6px}
+.bouton-2:hover{background:var(--or)}
+/* Menu déroulant « Toutes les vidéos » : thèmes et sous-thèmes au survol */
+.menu-deroulant{position:relative}
+.sous-menu{display:none;position:absolute;top:100%;left:0;z-index:20;margin:0;padding:8px;list-style:none;width:max-content;max-width:min(380px,90vw);max-height:70vh;overflow:auto;background:var(--violet);border-radius:16px;box-shadow:var(--ombre-forte)}
+.menu-deroulant::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+@media(hover:hover){.menu-deroulant:hover .sous-menu,.menu-deroulant:focus-within .sous-menu{display:block}}
+.sous-menu ul{list-style:none;margin:0 0 4px;padding:0 0 0 14px;border-left:2px solid var(--fond);margin-left:12px}
+.sous-menu button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 10px;color:var(--blanc);font:700 15px "Atkinson",sans-serif;cursor:pointer}
+.sous-menu .sm-sous{font-weight:400;font-size:14px;color:var(--texte-fiche-2)}
+.sous-menu button:hover,.sous-menu button:focus-visible{background:var(--or);color:var(--violet)}
+.sm-nb{opacity:.75;font-weight:400}
+.retour{color:var(--or);font-weight:700;text-decoration:none}.retour:hover{text-decoration:underline}.tout-theme{margin-top:24px}#b-tout-theme{background:var(--or);color:var(--violet)}
+.t-nb{flex:none;white-space:nowrap}.t-nom{min-width:0}
+.liste-seule .filtres{display:none}#vue-videos.liste-seule{margin-top:0}

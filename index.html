@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autiste et antifasciste : les vidéos</title>
+<meta name="claude:search" content="Site qui rassemble les vidéos Instagram du compte Autiste et antifasciste. Une page d'accueil avec une vidéo de présentation, puis une liste de vidéos avec miniatures, filtrable par thème, sous-thème, année et durée. Fond violet foncé, texte blanc, boutons jaune or.">
+<meta name="description" content="Les vidéos d'Autiste et antifasciste, classées par thème, année et durée.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="apercu" hidden>Aperçu privé : ce site n'est pas encore en ligne.</div>
+<header class="haut">
+  <nav aria-label="Menu principal">
+    <a href="#accueil" id="nav-accueil">Accueil</a>
+    <div class="menu-deroulant">
+      <a href="#videos" id="nav-videos">Toutes les vidéos</a>
+      <ul id="sous-menu" class="sous-menu" aria-label="Thèmes"></ul>
+    </div>
+    <a href="#conferences" id="nav-conferences">Conférences</a>
+    <a href="#contact" id="nav-contact">Contact</a>
+  </nav>
+  <button type="button" id="b-loupe" class="loupe" aria-label="Rechercher" aria-expanded="false" aria-controls="barre-recherche">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  <form id="barre-recherche" class="barre-recherche" role="search" hidden>
+    <label for="r-mot">Rechercher un mot dans les vidéos</label>
+    <div class="ligne">
+      <input type="search" id="r-mot" placeholder="Exemple : MDPH, masking, Creuse…" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="bouton">Chercher</button>
+    </div>
+  </form>
+</header>
+
+<main>
+  <section id="vue-accueil" aria-labelledby="titre-accueil">
+    <div class="intro">
+      <div class="intro-texte">
+        <h1 id="titre-accueil">Savannah Anselme</h1>
+        <div class="duo">
+          <img class="grand-logo" src="logo.png" alt="Logo rond Autiste antifasciste" width="300" height="300">
+        </div>
+        <p id="texte-presentation">Ce site rassemble les vidéos publiées sur le compte Instagram <a href="https://www.instagram.com/autiste_et_antifasciste/">@autiste_et_antifasciste</a> depuis janvier 2022 : <strong id="nb-total">429</strong> vidéos, classées par thème.</p>
+        <p>Pour trouver une vidéo, choisissez un thème, une année ou une durée.</p>
+        <a class="bouton" href="#videos">Voir toutes les vidéos</a>
+      </div>
+      <div class="intro-video">
+        <h2>Vidéo de présentation</h2>
+        <div id="lecteur-accueil" class="lecteur"></div>
+      </div>
+    </div>
+    <h2 class="sous-titre">Les thèmes</h2>
+    <ul id="liste-themes" class="themes"></ul>
+  </section>
+
+  <section id="vue-videos" aria-labelledby="titre-videos" hidden>
+    <p id="retour-liste" hidden><a class="retour" href="#accueil">← Retour</a></p>
+    <h2 id="titre-videos" class="grand-titre">Toutes les vidéos</h2>
+    <form id="filtres" class="filtres" aria-label="Filtres" role="search">
+      <label class="recherche">Rechercher un mot
+        <input type="search" id="f-mot" placeholder="Exemple : MDPH, masking, Creuse…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <label>Thème
+        <select id="f-theme"><option value="">Tous les thèmes</option></select>
+      </label>
+      <label id="bloc-sous-theme" hidden>Sous-thème
+        <select id="f-sous-theme"><option value="">Tous les sous-thèmes</option></select>
+      </label>
+      <label>Année
+        <select id="f-annee"><option value="">Toutes les années</option></select>
+      </label>
+      <label>Durée
+        <select id="f-duree">
+          <option value="">Toutes les durées</option>
+          <option value="1">Moins de 1 minute</option>
+          <option value="2">De 1 à 3 minutes</option>
+          <option value="3">De 3 à 10 minutes</option>
+          <option value="4">Plus de 10 minutes</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" id="b-ordre" class="bouton-2">Ordre : plus récentes d'abord</button>
+        <button type="reset" id="b-effacer" class="bouton-2">Effacer les filtres</button>
+      </div>
+    </form>
+    <p id="compte" class="compte" aria-live="polite"></p>
+    <ul id="grille" class="grille"></ul>
+  </section>
+  <section id="vue-theme" aria-labelledby="titre-theme" hidden>
+    <p><a href="#accueil" class="retour">← Retour à l'accueil</a></p>
+    <h1 id="titre-theme"></h1>
+    <p id="nb-theme" class="chapeau"></p>
+    <ul id="liste-sous" class="themes"></ul>
+    <p class="tout-theme"><button type="button" id="b-tout-theme" class="bouton">Voir toutes les vidéos de ce thème</button></p>
+  </section>
+  <section id="vue-conferences" aria-labelledby="titre-conferences" hidden>
+    <h1 id="titre-conferences">Conférences</h1>
+    <p class="chapeau">Savannah propose deux conférences, en présentiel ou à distance.</p>
+
+    <article class="conf">
+      <h2>9 femmes sur 10 : violences sexuelles et autisme</h2>
+      <p>D'après une enquête du CNRS publiée en 2022, 9 femmes autistes sur 10 ont subi des violences sexuelles au cours de leur vie. À partir de son expérience de femme autiste et de sa formation en sociologie, Savannah explique ce qu'est l'autisme, compare les enquêtes et les sondages (CNRS, enquête VIRAGE de l'INED, Odoxa) pour comprendre d'où viennent ces chiffres, et met en lumière les causes sociales de ces violences. La conférence se termine par des pistes pour agir.</p>
+      <p class="infos">Enregistrement : conférence donnée au Salon des écrivains de Cheniers.</p>
+      <div class="lecteur-yt" data-yt="_RyIIfRvxcs"></div>
+    </article>
+
+    <article class="conf">
+      <h2>Histoire du validisme et de l'institutionnalisation du handicap</h2>
+      <p>Cette formation retrace l'histoire du validisme en France, du Moyen Âge à la loi de 2005 : l'enfermement des pauvres, l'aliénisme du XIXe siècle, l'eugénisme en France et en Allemagne entre 1930 et 1945, puis le passage des personnes handicapées d'« objets de soins » à « sujets de droit ». Elle présente ensuite les risques actuels pour les personnes handicapées et le cadre du droit international, en particulier la Convention de l'ONU relative aux droits des personnes handicapées (CIDPH).</p>
+    </article>
+
+    <div class="contact" id="demande-conference">
+      <h2>Demander une conférence</h2>
+      <p>Pour demander une conférence, écrivez à Savannah. Indiquez la conférence choisie, la date souhaitée, le lieu (ou «&nbsp;à distance&nbsp;») et le nombre de personnes attendues.</p>
+      <p><a class="bouton" href="mailto:savannah.pairaidance@gmail.com?subject=Demande%20de%20conf%C3%A9rence&body=Bonjour%20Savannah%2C%0A%0AJe%20souhaite%20vous%20demander%20une%20conf%C3%A9rence.%0A%0AConf%C3%A9rence%20choisie%20%3A%0ANom%20de%20l%27organisateur%20%28association%2C%20%C3%A9cole%2C%20entreprise%E2%80%A6%29%20%3A%0ADate%20souhait%C3%A9e%20%3A%0ALieu%20%28ou%20%C3%A0%20distance%29%20%3A%0ANombre%20de%20personnes%20attendues%20%3A%0A%0AMerci.%0A">Écrire pour demander une conférence</a></p>
+      <p>Adresse e-mail : <strong class="adresse">savannah.pairaidance@gmail.com</strong></p>
+    </div>
+
+    <div class="tarifs">
+      <h2>Tarifs</h2>
+      <ul>
+        <li><strong>150 €</strong></li>
+        <li>Durée d'une conférence : environ 1 h 30.</li>
+        <li>Frais de déplacement en plus, selon la distance.</li>
+        <li>À distance (visioconférence) : pas de frais de déplacement.</li>
+      </ul>
+    </div>
+  </section>
+  <section id="vue-contact" aria-labelledby="titre-contact" hidden>
+    <h1 id="titre-contact">Contact</h1>
+    <p class="chapeau">Pour une demande de conférence, d'interview, une invitation ou une autre demande, choisissez le bouton correspondant. Votre application e-mail s'ouvre avec un message déjà préparé : il reste à le compléter et à l'envoyer.</p>
+    <div class="contact">
+      <ul class="boutons-contact">
+        <li><a class="bouton" href="mailto:savannah.pairaidance@gmail.com?subject=Demande%20de%20conf%C3%A9rence&body=Bonjour%20Savannah%2C%0A%0AJe%20souhaite%20vous%20demander%20une%20conf%C3%A9rence.%0A%0AConf%C3%A9rence%20choisie%20%3A%0ANom%20de%20l%27organisateur%20%28association%2C%20%C3%A9cole%2C%20entreprise%E2%80%A6%29%20%3A%0ADate%20souhait%C3%A9e%20%3A%0ALieu%20%28ou%20%C3%A0%20distance%29%20%3A%0ANombre%20de%20personnes%20attendues%20%3A%0A%0AMerci.%0A">Conférence</a></li>
+        <li><a class="bouton" href="mailto:savannah.pairaidance@gmail.com?subject=Demande%20d%27interview&body=Bonjour%20Savannah%2C%0A%0AJe%20souhaite%20vous%20proposer%20une%20interview.%0A%0ANom%20du%20m%C3%A9dia%20%3A%0AType%20%28presse%20%C3%A9crite%2C%20radio%2C%20t%C3%A9l%C3%A9vision%2C%20podcast%2C%20vid%C3%A9o%E2%80%A6%29%20%3A%0ASujet%20de%20l%27interview%20%3A%0ADate%20souhait%C3%A9e%20%3A%0ASur%20place%20ou%20%C3%A0%20distance%20%3A%0A%0AMerci.%0A">Interview</a></li>
+        <li><a class="bouton" href="mailto:savannah.pairaidance@gmail.com?subject=Invitation&body=Bonjour%20Savannah%2C%0A%0AJe%20souhaite%20vous%20inviter.%0A%0A%C3%89v%C3%A9nement%20%3A%0AOrganisateur%20%3A%0ADate%20%3A%0ALieu%20%28ou%20%C3%A0%20distance%29%20%3A%0ACe%20que%20nous%20vous%20proposons%20%28intervention%2C%20table%20ronde%2C%20pr%C3%A9sence%E2%80%A6%29%20%3A%0A%0AMerci.%0A">Invitation</a></li>
+        <li><a class="bouton" href="mailto:savannah.pairaidance@gmail.com?subject=Prise%20de%20contact&body=Bonjour%20Savannah%2C%0A%0AVotre%20demande%20%3A%0A%0AMerci.%0A">Autre demande</a></li>
+      </ul>
+      <p>Si votre application e-mail ne s'ouvre pas, écrivez à : <strong class="adresse">savannah.pairaidance@gmail.com</strong></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="fenetre" aria-labelledby="fenetre-titre">
+  <div class="fenetre-haut">
+    <h2 id="fenetre-titre"></h2>
+    <button type="button" id="b-fermer" class="bouton-2">Fermer</button>
+  </div>
+  <p id="fenetre-infos" class="infos"></p>
+  <div id="fenetre-lecteur" class="lecteur"></div>
+  <p id="fenetre-liens" class="liens"></p>
+</dialog>
+
+<footer class="bas">
+  <p>Vidéos publiées sur Instagram par <a href="https://www.instagram.com/autiste_et_antifasciste/">@autiste_et_antifasciste</a>.</p>
+  <p>Les vidéos sont lues avec le lecteur d'Instagram (Meta). Il se charge seulement quand vous ouvrez une vidéo.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
