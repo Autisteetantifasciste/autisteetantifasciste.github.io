@@ -115,16 +115,16 @@ function options(select, paires, premier){
 /* Fiche (thème ou sous-thème) : nom, nombre de vidéos, dernière vidéo */
 function carte(nom, liste, attributs){
   const k = liste.length;
-  const d = [...liste].sort((a, b) => b.date.localeCompare(a.date) || (+b.numero) - (+a.numero))[0];
-  return `<li><button type="button" ${attributs}>
-      <span class="t-bandeau"><span class="t-nom">${esc(nom)}</span><span class="t-nb">${k} vidéo${k > 1 ? 's' : ''}</span></span>
-      <span class="t-bas">
-        <img src="miniatures/${esc(d.numero)}.jpg" alt="" loading="lazy" width="320" height="427" onerror="this.onerror=null;this.src='logo.png'">
-        <span class="t-corps">
-          <span class="t-der">${esc(d.titre || 'Vidéo du ' + texteDate(d.date))}</span>
-        </span>
-      </span>
-      <span class="t-der-lab">Dernière vidéo : ${esc(texteDate(d.date))}</span></button></li>`;
+  const tri = [...liste].sort((a, b) => b.date.localeCompare(a.date) || (+b.numero) - (+a.numero));
+  const d = tri[0];
+  const img = v => `<img src="miniatures/${esc(v.numero)}.jpg" alt="" loading="lazy" width="320" height="427" onerror="this.onerror=null;this.src='logo.png'">`;
+  return `<li><button type="button" class="carte-theme" ${attributs}>
+      <span class="ct-images">${tri.slice(0, 3).map(img).join('')}</span>
+      <span class="ct-texte">
+        <span class="ct-nom">${esc(nom)}</span>
+        <span class="ct-nb">${k} vidéo${k > 1 ? 's' : ''}</span>
+        <span class="ct-der">Dernière vidéo : ${esc(texteDate(d.date))}</span>
+      </span></button></li>`;
 }
 function remplirFiltres(){
   const themes = compter(videos, 'themes');
