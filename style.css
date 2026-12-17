@@ -247,3 +247,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .bloc-playlists h3{font:700 24px/1.2 "Comic Neue","Atkinson",sans-serif;color:#fff;margin:18px 0 12px}
 .bloc-playlists .themes{margin-bottom:10px}
 .vue-playlist .filtres{display:none!important}
+.lien-theme{cursor:pointer;transition:background .15s}
+.lien-theme:hover{background:var(--or);text-decoration:underline}

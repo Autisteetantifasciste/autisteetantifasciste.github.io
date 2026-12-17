@@ -167,12 +167,19 @@ function afficher(){
       <span class="corps">
         <span class="titre">${esc(v.titre || 'Vidéo du ' + texteDate(v.date))}</span>
         <span class="meta">${etat.playlist ? 'Partie ' + (i + 1) + ' · ' : ''}${esc(texteDate(v.date))}</span>
-        <span class="etiquettes">${v.themes.map(t => `<span class="pastille">${esc(t)}</span>`).join('')}</span>
+        <span class="etiquettes">${v.themes.map(t => `<span class="pastille lien-theme" data-theme="${esc(t)}" title="Voir le thème « ${esc(t)} »">${esc(t)}</span>`).join('')}</span>
       </span></button></li>`).join('');
   $('b-ordre').textContent = etat.recent ? "Ordre : plus récentes d'abord" : "Ordre : plus anciennes d'abord";
   ['f-mot', 'f-theme', 'f-sous-theme', 'f-annee', 'f-duree'].forEach(id => $(id).classList.toggle('actif', !!$(id).value));
 }
-$('grille').addEventListener('click', e => { const b = e.target.closest('.fiche'); if (b) ouvrir(affichees[+b.dataset.i]); });
+$('grille').addEventListener('click', e => {
+  const p = e.target.closest('.lien-theme');
+  if (p) { // Clic sur une étiquette de thème : page du thème (ou sa liste s'il n'a pas de sous-thème)
+    e.preventDefault(); const t = p.dataset.theme;
+    location.hash = (sousThemesDe(t).length ? 'theme/' : 'liste/') + encodeURIComponent(t); return;
+  }
+  const b = e.target.closest('.fiche'); if (b) ouvrir(affichees[+b.dataset.i]);
+});
 let minuterie;
 $('f-mot').addEventListener('input', e => { clearTimeout(minuterie); minuterie = setTimeout(() => { etat.mot = e.target.value; afficher(); }, 250); });
 $('filtres').addEventListener('submit', e => { e.preventDefault(); etat.mot = $('f-mot').value; afficher(); $('f-mot').blur(); });
