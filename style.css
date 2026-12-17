@@ -152,7 +152,9 @@ dialog::backdrop{background:rgb(22 16 27 / .7)}
 .etiquette{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.5;background:var(--violet);color:var(--fond);padding:2px 8px 6px;border-radius:12px;box-shadow:0 6px 16px rgb(49 25 59 / .35)}
 #titre-accueil{margin-bottom:24px}
 /* Fond repris du logo original (dégradé flou) : texte clair */
-body{background:#5a3456 url(fond.jpg) center/cover fixed;color:#fbf6fc}
+body{background:transparent;color:#fbf6fc}
+html{background:#5a3456}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#5a3456 url(fond.jpg) center/cover no-repeat;pointer-events:none}
 main a:not(.bouton):not([class]){color:var(--or)}
 .intro-texte p,.chapeau{color:#efe6f2}
 .filtres,.tarifs{color:var(--noir)}.tarifs a{color:var(--lien)}
