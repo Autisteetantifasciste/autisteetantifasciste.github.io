@@ -258,4 +258,10 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .reseaux~.loupe{margin-left:0}
 @media(max-width:640px){.reseaux{gap:4px}.reseaux a{width:38px;height:38px}}
 @media(max-width:420px){.haut{column-gap:6px}.b-menu{padding:0 12px;font-size:16px}.reseaux{gap:3px}.reseaux a{width:34px;height:34px}.reseaux svg{width:19px;height:19px}.loupe{width:40px;height:40px}}
-@media(max-width:420px){.b-menu .mot-menu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.b-menu{padding:0 13px}}
+/* Réseaux : barre latérale fixe, sans fond, en bas à droite */
+.reseaux.reseaux-cote{position:fixed;right:10px;bottom:18px;z-index:6;margin:0;flex-direction:column;gap:4px}
+.reseaux-cote a,.reseaux-cote a:hover,.reseaux-cote a:focus-visible{background:none!important;width:38px;height:38px;color:#fbf6fc;filter:drop-shadow(0 1px 3px rgb(0 0 0 / .7))}
+.reseaux-cote a:hover,.reseaux-cote a:focus-visible{color:var(--or)}
+.reseaux-cote svg{width:24px!important;height:24px!important}
+.haut .loupe{margin-left:auto!important}
+@media(max-width:640px){.reseaux.reseaux-cote{right:4px;bottom:12px;gap:0}.reseaux-cote a{width:36px;height:36px}.reseaux-cote svg{width:22px!important;height:22px!important}}
