@@ -251,3 +251,9 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .lien-theme:hover{background:var(--or);text-decoration:underline}
 .recherche-theme{margin-top:28px;display:flex;flex-wrap:wrap;align-items:end}.recherche-theme label{flex:1 1 260px}
 .recherche-theme .bouton{justify-self:start}
+/* Liens vers les réseaux sociaux (barre du haut) */
+.reseaux{margin-left:auto;display:flex;gap:6px}
+.reseaux a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:21px;background:var(--fond);color:var(--violet);transition:background .15s}
+.reseaux a:hover,.reseaux a:focus-visible{background:var(--or)}
+.reseaux~.loupe{margin-left:0}
+@media(max-width:640px){.reseaux{gap:4px}.reseaux a{width:38px;height:38px}}
