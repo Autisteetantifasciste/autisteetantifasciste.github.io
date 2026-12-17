@@ -186,3 +186,17 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .sous-menu li.a-sous::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:8px}
 @media(hover:hover){.sous-menu li.a-sous:hover>.sous-menu-2,.sous-menu li.a-sous:focus-within>.sous-menu-2{display:block}}
 .sous-menu-2 button{font-weight:400;font-size:14px}
+/* ----- Fiches vidéo (nouvelle présentation) ----- */
+.fiche .vignette{position:relative;display:block}
+.fiche .duree{position:absolute;right:8px;bottom:8px;background:rgb(22 16 27 / .82);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px}
+.fiche .meta{font-size:14px}
+.etiquettes{display:flex;flex-wrap:wrap;gap:6px}
+.pastille{background:var(--fond);color:var(--violet);font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;line-height:1.5}
+.fiche .theme{display:none}
+/* B : liste */
+.grille.style-b{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+.style-b .fiche{flex-direction:row;align-items:stretch}
+.style-b .fiche .vignette{flex:none;width:112px}
+.style-b .fiche img{height:100%;aspect-ratio:auto;min-height:150px}
+.style-b .fiche .corps{align-content:center;padding:14px 16px}
+.style-b .fiche .titre{-webkit-line-clamp:2;font-size:17px}

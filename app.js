@@ -160,11 +160,11 @@ function afficher(){
   affichees = filtrer();
   $('compte').textContent = affichees.length === 0 ? 'Aucune vidéo ne correspond à ces filtres.' : affichees.length === 1 ? '1 vidéo' : `${affichees.length} vidéos`;
   $('grille').innerHTML = affichees.map((v, i) => `<li><button type="button" class="fiche" data-i="${i}">
-      <img src="miniatures/${esc(v.numero)}.jpg" alt="" loading="lazy" width="320" height="427" onerror="this.onerror=null;this.src='logo.png'">
+      <span class="vignette"><img src="miniatures/${esc(v.numero)}.jpg" alt="" loading="lazy" width="320" height="427" onerror="this.onerror=null;this.src='logo.png'"><span class="duree">${esc(texteDuree(v.s))}</span></span>
       <span class="corps">
         <span class="titre">${esc(v.titre || 'Vidéo du ' + texteDate(v.date))}</span>
-        <span class="meta">${esc(texteDate(v.date))} · ${esc(texteDuree(v.s))}</span>
-        <span class="theme">${esc(v.theme)}${v.sous_theme ? ' · ' + esc(v.sous_theme) : ''}</span>
+        <span class="meta">${esc(texteDate(v.date))}</span>
+        <span class="etiquettes">${v.themes.map(t => `<span class="pastille">${esc(t)}</span>`).join('')}</span>
       </span></button></li>`).join('');
   $('b-ordre').textContent = etat.recent ? "Ordre : plus récentes d'abord" : "Ordre : plus anciennes d'abord";
   ['f-mot', 'f-theme', 'f-sous-theme', 'f-annee', 'f-duree'].forEach(id => $(id).classList.toggle('actif', !!$(id).value));
