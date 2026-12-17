@@ -130,7 +130,9 @@ function remplirFiltres(){
   const themes = compter(videos, 'themes');
   options($('f-theme'), themes, 'Tous les thèmes');
   $('sous-menu').innerHTML = themes.map(([n, k]) => {
-    return `<li><button type="button" data-theme="${esc(n)}">${esc(n)} <span class="sm-nb">${k}</span></button></li>`;
+    const sous = sousThemesDe(n);
+    return `<li${sous.length ? ' class="a-sous"' : ''}><button type="button" data-theme="${esc(n)}">${esc(n)} <span class="sm-nb">${k}${sous.length ? ' ›' : ''}</span></button>` +
+      (sous.length ? `<ul class="sous-menu-2">${sous.map(([s, l]) => `<li><button type="button" data-theme="${esc(n)}" data-sous="${esc(s)}">${esc(s)} <span class="sm-nb">${l.length}</span></button></li>`).join('')}</ul>` : '') + '</li>';
   }).join('');
   $('liste-themes').innerHTML = themes.map(([n, k]) => carte(n, videos.filter(v => v.themes.includes(n)), `data-theme="${esc(n)}"`)).join('');
   const annees = [...new Set(videos.map(v => v.annee).filter(Boolean))].sort().reverse();
@@ -180,6 +182,7 @@ $('filtres').addEventListener('reset', () => { setTimeout(() => { Object.assign(
 $('sous-menu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   b.blur(); const t = b.dataset.theme;
+  if (b.dataset.sous) { location.hash = 'liste/' + encodeURIComponent(t) + '/' + encodeURIComponent(b.dataset.sous); return; }
   if (sousThemesDe(t).length) location.hash = 'theme/' + encodeURIComponent(t); else voirVideos(t);
 });
 function voirVideos(theme, sous){

@@ -179,3 +179,10 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .retour{color:var(--or);font-weight:700;text-decoration:none}.retour:hover{text-decoration:underline}.tout-theme{margin-top:24px}#b-tout-theme{background:var(--or);color:var(--violet)}
 .t-nb{flex:none;white-space:nowrap}.t-nom{min-width:0}
 .liste-seule .filtres{display:none}#vue-videos.liste-seule{margin-top:0}
+/* Sous-menu des sous-thèmes, au survol d'un thème du menu */
+.sous-menu{overflow:visible;max-height:none}
+.sous-menu li{position:relative}
+.sous-menu-2{display:none;position:absolute;left:100%;top:-8px;z-index:21;margin:0 0 0 4px;padding:8px;list-style:none;width:max-content;max-width:min(360px,60vw);background:var(--violet);border-radius:16px;box-shadow:var(--ombre-forte)}
+.sous-menu li.a-sous::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:8px}
+@media(hover:hover){.sous-menu li.a-sous:hover>.sous-menu-2,.sous-menu li.a-sous:focus-within>.sous-menu-2{display:block}}
+.sous-menu-2 button{font-weight:400;font-size:14px}
