@@ -272,3 +272,7 @@ main a:not(.bouton):not([class]){color:var(--or)}
 @media(max-width:640px){.b-defil{width:36px;height:34px}}
 .defilement{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:2px}
 @media(max-width:640px){.defilement{right:2px}}
+/* Accueil : aperçu des 10 dernières vidéos */
+.apercu-accueil .filtres,.apercu-accueil #compte{display:none!important}
+.apercu-accueil #grille>li:nth-child(n+11){display:none}
+.voir-plus-videos{text-align:center;margin-top:22px}

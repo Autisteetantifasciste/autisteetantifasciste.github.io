@@ -330,7 +330,15 @@ function route(){
     if (!videos.some(v => v.themes.includes(theme))) nom = 'accueil'; else remplirPageTheme(theme);
   }
   const accueilEtVideos = nom === 'accueil' || nom === 'videos';
-  $('vue-accueil').hidden = !accueilEtVideos;
+  // Accueil : seulement les 10 dernières vidéos (sans filtres) + « Voir plus » ; #videos : page dédiée complète
+  const apercu = nom === 'accueil';
+  $('vue-videos').classList.toggle('apercu-accueil', apercu);
+  $('voir-plus-videos').hidden = !apercu;
+  if (apercu && videos.length && (etat.mot || etat.theme || etat.annee || etat.duree || !etat.recent)) {
+    Object.assign(etat, { mot:'', theme:'', sous:'', annee:'', duree:'', recent:true }); $('filtres').reset();
+    setTimeout(() => { majSousThemes(); afficher(); });
+  }
+  $('vue-accueil').hidden = nom !== 'accueil';
   $('vue-videos').hidden = !accueilEtVideos && !seule;
   $('vue-theme').hidden = nom !== 'theme';
   $('vue-themes').hidden = nom !== 'themes';
@@ -341,7 +349,7 @@ function route(){
   for (const n of ['accueil','videos','themes','conferences','contact']){
     if (n === nom) $('nav-' + n).setAttribute('aria-current', 'page'); else $('nav-' + n).removeAttribute('aria-current');
   }
-  if (nom === 'videos') $('vue-videos').scrollIntoView(); else window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 function allerAuxVideos(){ if (location.hash === '#videos') route(); else location.hash = 'videos'; }
 /* Lecteur YouTube : chargé seulement au clic (mode sans cookie de YouTube) */
@@ -391,7 +399,6 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
   remplirFiltres(); majSousThemes(); afficher();
   const pres = videos.find(v => v.numero === VIDEO_ACCUEIL);
   if (pres) preparerLecteur($('lecteur-accueil'), pres);
-  if (location.hash === '#videos') $('vue-videos').scrollIntoView();
   fetch('playlists.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '').then(t => {
     playlists = t ? lireCSV(t).filter(p => p.nom && p.numeros).map(p => ({ nom: p.nom.trim(), numeros: p.numeros.trim().split(/\s+/) })) : [];
     if (/^#(theme\/|liste\/|annee\/|duree\/|playlist\/|annees$|durees$)/.test(location.hash)) route();
