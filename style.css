@@ -220,3 +220,16 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .t1 .carte-theme::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(49 25 59 / 0) 15%,rgb(49 25 59 / .92) 62%)}
 .t1 .ct-texte{position:absolute;left:0;right:0;bottom:0;z-index:1;justify-items:start;padding:16px 18px}
 .t1 .ct-nom{text-shadow:0 1px 4px rgb(0 0 0 / .7)}
+
+/* ----- Barre du haut sur téléphone : un bouton « Menu » ----- */
+.b-menu{display:none}
+@media(max-width:640px){
+  .b-menu{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:23px;background:var(--fond);color:var(--violet);font:700 17px "Atkinson",sans-serif;cursor:pointer}
+  .b-menu span{font-size:20px;line-height:1}
+  .haut.menu-ouvert .b-menu,.b-menu:hover{background:var(--or)}
+  .haut nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:8px;padding:6px 0 4px}
+  .haut.menu-ouvert nav{display:flex}
+  .haut nav a,.haut .menu-deroulant>a{display:flex;width:100%;justify-content:center;min-height:48px;font-size:17px;padding:0 16px}
+  .haut .menu-deroulant{width:100%}
+  .haut .sous-menu{display:none!important}
+}

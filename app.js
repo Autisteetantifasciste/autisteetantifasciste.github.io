@@ -214,6 +214,14 @@ $('liste-sous').addEventListener('click', e => { const b = e.target.closest('but
 $('b-tout-theme').addEventListener('click', e => { location.hash = 'liste/' + encodeURIComponent(e.currentTarget.dataset.theme); });
 
 /* ----- Loupe du menu : recherche depuis n'importe quelle page ----- */
+/* Bouton « Menu » (téléphone) : ouvre ou ferme la liste des pages */
+function fermerMenu(){ document.querySelector('.haut').classList.remove('menu-ouvert'); $('b-menu').setAttribute('aria-expanded', 'false'); }
+$('b-menu').addEventListener('click', () => {
+  const ouvrir = !document.querySelector('.haut').classList.contains('menu-ouvert');
+  document.querySelector('.haut').classList.toggle('menu-ouvert', ouvrir); $('b-menu').setAttribute('aria-expanded', ouvrir);
+});
+$('menu-principal').addEventListener('click', e => { if (e.target.closest('a')) fermerMenu(); });
+window.addEventListener('hashchange', fermerMenu);
 $('b-loupe').addEventListener('click', () => {
   const ouvrir = $('barre-recherche').hidden;
   $('barre-recherche').hidden = !ouvrir; $('b-loupe').setAttribute('aria-expanded', ouvrir);

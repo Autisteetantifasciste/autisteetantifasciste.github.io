@@ -12,7 +12,8 @@
 <body>
 <div id="apercu" hidden>Aperçu privé : ce site n'est pas encore en ligne.</div>
 <header class="haut">
-  <nav aria-label="Menu principal">
+  <button type="button" id="b-menu" class="b-menu" aria-expanded="false" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
+  <nav id="menu-principal" aria-label="Menu principal">
     <a href="#accueil" id="nav-accueil">Accueil</a>
     <div class="menu-deroulant">
       <a href="#themes" id="nav-themes">Les thèmes</a>
