@@ -460,3 +460,16 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
   $('compte').textContent = "La liste des vidéos n'a pas pu être chargée. Réessayez plus tard.";
 });
 }
+/* Adresse e-mail : on réduit la taille du texte jusqu'à ce qu'elle tienne sur une ligne (même si le téléphone agrandit le texte) */
+function ajusterAdresses(){
+  document.querySelectorAll('.adresse').forEach(a => {
+    if (!a.offsetParent) return;
+    a.style.fontSize = '';
+    const dispo = a.parentElement.clientWidth;
+    let t = parseFloat(getComputedStyle(a).fontSize);
+    while (a.scrollWidth > dispo && t > 9){ t -= 0.5; a.style.fontSize = t + 'px'; }
+  });
+}
+addEventListener('resize', ajusterAdresses);
+addEventListener('hashchange', () => setTimeout(ajusterAdresses, 50));
+setTimeout(ajusterAdresses, 300);
