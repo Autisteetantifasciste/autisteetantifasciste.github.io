@@ -306,3 +306,7 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .pres-flot .intro-video{float:left;width:340px;margin:0 28px 16px 0}
 .pres-flot .bio p:first-child{margin-top:0}
 @media(max-width:760px){.pres-flot .intro-video{float:none;margin:0 auto 20px}}
+
+.fiche .resume{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;opacity:.85;margin-top:2px}
+#fenetre .description{margin:12px 0 4px;line-height:1.5}
+#fenetre .mots{font-size:14px;opacity:.8;margin:0 0 8px}

@@ -93,6 +93,10 @@ const fen = $('fenetre');
 function ouvrir(v){
   $('fenetre-titre').textContent = v.titre || `Vidéo du ${texteDate(v.date)}`;
   $('fenetre-infos').textContent = [texteDate(v.date), texteDuree(v.s), v.theme, v.sous_theme].filter(Boolean).join(' · ');
+  $('fenetre-description').textContent = v.description || '';
+  $('fenetre-description').hidden = !v.description;
+  $('fenetre-mots').textContent = v.mots_cles ? 'Mots-clés : ' + v.mots_cles : '';
+  $('fenetre-mots').hidden = !v.mots_cles;
   const fb = nettoyer(v.lien_facebook);
   $('fenetre-liens').innerHTML = `<a href="${esc(lienPropre(v.lien))}" target="_blank" rel="noopener">Ouvrir sur Instagram</a>` +
     (fb ? `<a href="${esc(fb)}" target="_blank" rel="noopener">Voir aussi sur Facebook</a>` : '');
@@ -167,6 +171,7 @@ function afficher(){
       <span class="vignette"><img src="miniatures/${esc(v.numero)}.jpg" alt="" loading="lazy" width="320" height="427" onerror="this.onerror=null;this.src='logo.png'"><span class="duree">${esc(texteDuree(v.s))}</span></span>
       <span class="corps">
         <span class="titre">${esc(v.titre || 'Vidéo du ' + texteDate(v.date))}</span>
+        ${v.description ? `<span class="resume">${esc(v.description)}</span>` : ''}
         <span class="meta">${etat.playlist ? 'Partie ' + (i + 1) + ' · ' : ''}${esc(texteDate(v.date))}</span>
         <span class="etiquettes">${v.themes.map(t => `<span class="pastille lien-theme" data-theme="${esc(t)}" title="Voir le thème « ${esc(t)} »">${esc(t)}</span>`).join('')}</span>
       </span></button></li>`).join('');
@@ -393,7 +398,7 @@ document.querySelectorAll('.lecteur-yt').forEach(b => {
 addEventListener('hashchange', route);
 
 addEventListener('claude:export', e => e.detail.setRows('#grille', affichees.map(v => ({
-  'Titre': v.titre, 'Date': v.date, 'Durée': texteDuree(v.s), 'Thème': v.theme, 'Sous-thème': v.sous_theme, 'Lien': lienPropre(v.lien)
+  'Titre': v.titre, 'Description': v.description, 'Mots-clés': v.mots_cles, 'Date': v.date, 'Durée': texteDuree(v.s), 'Thème': v.theme, 'Sous-thème': v.sous_theme, 'Lien': lienPropre(v.lien)
 }))));
 
 /* ----- Playlists (séries et vidéos en plusieurs parties), lues dans playlists.csv ----- */
@@ -420,7 +425,8 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
     v.sousPaires = v.sous_theme.split('|').map(x => x.trim()).filter(Boolean).map(x => { const i = x.indexOf(' : '); return i > 0 ? { t: x.slice(0, i).trim(), s: x.slice(i + 3).trim() } : { t: 'Handicap et droits', s: x }; });
     v.sous = v.sousPaires.map(p => p.s);
     v.theme = v.themes.join(' / '); v.sous_theme = v.sous.join(' / ');
-    v.texte = simple([v.titre, v.theme, v.sous_theme].join(' ')); v.s = secondes(v.duree); v.groupe = groupeDuree(v.s); v.annee = (v.date || '').slice(0, 4);
+    v.description = nettoyer(v.description); v.mots_cles = nettoyer(v.mots_cles);
+    v.texte = simple([v.titre, v.theme, v.sous_theme, v.mots_cles, v.description, v.legende || ''].join(' ')); v.s = secondes(v.duree); v.groupe = groupeDuree(v.s); v.annee = (v.date || '').slice(0, 4);
     return v;
   });
   $('nb-total').textContent = videos.length;
