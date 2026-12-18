@@ -301,3 +301,8 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .bascule button[aria-pressed="false"]:hover{background:var(--or)}
 .autres-classements{text-align:center;font-size:15px;margin:6px 0 18px}
 @media (max-width:420px){.bascule button{font-size:14px;padding:10px 8px}}
+
+.pres-flot::after{content:"";display:block;clear:both}
+.pres-flot .intro-video{float:left;width:340px;margin:0 28px 16px 0}
+.pres-flot .bio p:first-child{margin-top:0}
+@media(max-width:760px){.pres-flot .intro-video{float:none;margin:0 auto 20px}}
