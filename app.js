@@ -414,6 +414,24 @@ function majPlaylists(theme, sous){
 }
 $('liste-playlists').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = 'playlist/' + b.dataset.playlist; });
 let derniereListe = '#accueil';
+/* ----- Compteur : vidéos, durée totale, abonnés (abonnes.csv, rempli à la main) ----- */
+let abonnes = [];
+const nombreFr = n => n.toLocaleString('fr-FR');
+function remplirCompteurs(){
+  const total = videos.reduce((t, v) => t + (v.s || 0), 0);
+  const h = Math.floor(total / 3600), m = Math.round((total % 3600) / 60);
+  const cases = [[nombreFr(videos.length), 'vidéos'], [`${h} h ${String(m).padStart(2, '0')}`, 'de contenu']];
+  const ab = abonnes.filter(a => a.n > 0);
+  ab.forEach(a => cases.push([nombreFr(a.n), 'abonnés ' + a.nom]));
+  if (ab.length > 1) cases.push([nombreFr(ab.reduce((t, a) => t + a.n, 0)), 'abonnés au total']);
+  document.querySelectorAll('.compteur').forEach(c => {
+    c.innerHTML = cases.map(([n, l]) => `<span class="case"><strong>${esc(n)}</strong><span>${esc(l)}</span></span>`).join('');
+  });
+}
+fetch('abonnes.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(t => {
+  abonnes = t ? lireCSV(t).map(a => ({ nom: (a.plateforme || '').trim(), n: parseInt(String(a.abonnes || '').replace(/[^0-9]/g, ''), 10) || 0 })) : [];
+  if (videos.length) remplirCompteurs();
+}).catch(() => {});
 /* ----- Démarrage ----- */
 route();
 $('compte').textContent = 'Chargement de la liste…';
@@ -430,6 +448,7 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
     return v;
   });
   $('nb-total').textContent = videos.length;
+  remplirCompteurs();
   remplirFiltres(); majSousThemes(); afficher();
   const pres = videos.find(v => v.numero === VIDEO_ACCUEIL);
   if (pres) preparerLecteur($('lecteur-accueil'), pres);
