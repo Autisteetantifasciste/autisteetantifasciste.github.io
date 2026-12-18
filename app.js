@@ -7,6 +7,7 @@ const SOURCE = 'videos.csv';
 const VIDEO_ACCUEIL = '548';
 const SOUS_THEMES_ORDRE = null; // null = ordre par nombre de vidéos
 
+let modeAccueil = 'recent';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -244,11 +245,6 @@ $('b-tout-theme').addEventListener('click', e => { location.hash = 'liste/' + en
 
 /* ----- Loupe du menu : recherche depuis n'importe quelle page ----- */
 /* « Voir plus » : affiche ou cache la suite de la présentation */
-$('b-voir-plus').addEventListener('click', () => {
-  const ouvrir = $('bio-suite').hidden;
-  $('bio-suite').hidden = !ouvrir; $('b-voir-plus').setAttribute('aria-expanded', ouvrir);
-  $('b-voir-plus').textContent = ouvrir ? 'Voir moins ▴' : 'Voir plus ▾';
-});
 /* Flèches de la colonne de droite : tout en haut / tout en bas de la page */
 const doux = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 $('b-haut').addEventListener('click', () => window.scrollTo({ top: 0, behavior: doux() }));
@@ -304,7 +300,7 @@ function route(){
   else if (nom.startsWith('annee/') || nom.startsWith('duree/')) { const [k, val] = nom.split('/'); filtre = { [k]: decodeURIComponent(val || '') }; nom = 'liste'; }
   else if (nom.startsWith('playlist/')) { filtre = { playlist: nom.slice(9) }; nom = 'liste'; }
   else if (nom.startsWith('liste/')) { const m = nom.slice(6).split('/'); theme = decodeURIComponent(m[0] || ''); sous = decodeURIComponent(m[1] || ''); nom = 'liste'; }
-  if (!['accueil','videos','themes','annees','durees','conferences','interviews','contact','theme','liste'].includes(nom)) nom = 'accueil';
+  if (!['accueil','presentation','videos','themes','annees','durees','conferences','interviews','contact','theme','liste'].includes(nom)) nom = 'accueil';
   // Page « liste seule » (clic sur un sous-thème) : seulement les vidéos, sans la recherche ni les filtres
   const seule = nom === 'liste';
   $('vue-videos').classList.toggle('liste-seule', seule);
@@ -341,7 +337,7 @@ function route(){
       majSousThemes(); afficher(); majPlaylists(theme, sous);
     }
     derniereListe = location.hash;
-  } else $('titre-videos').textContent = 'Toutes les vidéos';
+  } else $('titre-videos').textContent = nom === 'accueil' ? 'Les dernières vidéos' : 'Toutes les vidéos';
   if (nom === 'theme' && videos.length) {
     if (!videos.some(v => v.themes.includes(theme))) nom = 'accueil'; else remplirPageTheme(theme);
   }
@@ -355,7 +351,8 @@ function route(){
     setTimeout(() => { majSousThemes(); afficher(); });
   }
   $('vue-accueil').hidden = nom !== 'accueil';
-  $('vue-videos').hidden = !accueilEtVideos && !seule;
+  $('bloc-themes-accueil').hidden = modeAccueil !== 'themes';
+  $('vue-videos').hidden = (!accueilEtVideos && !seule) || (apercu && modeAccueil === 'themes');
   $('vue-theme').hidden = nom !== 'theme';
   $('vue-themes').hidden = nom !== 'themes';
   if ((nom === 'annees' || nom === 'durees') && videos.length) remplirGroupes(nom);
@@ -363,11 +360,23 @@ function route(){
   $('vue-conferences').hidden = nom !== 'conferences';
   $('vue-contact').hidden = nom !== 'contact';
   $('vue-interviews').hidden = nom !== 'interviews';
-  for (const n of ['accueil','videos','themes','conferences','interviews','contact']){
+  $('vue-presentation').hidden = nom !== 'presentation';
+  for (const n of ['accueil','presentation','videos','themes','conferences','interviews','contact']){
     if (n === nom) $('nav-' + n).setAttribute('aria-current', 'page'); else $('nav-' + n).removeAttribute('aria-current');
   }
   window.scrollTo(0, 0);
 }
+/* Accueil : bascule « Dernières vidéos » / « Classement par thème » */
+
+function choisirModeAccueil(m){
+  modeAccueil = m;
+  $('b-recent').setAttribute('aria-pressed', m === 'recent');
+  $('b-par-theme').setAttribute('aria-pressed', m === 'themes');
+  $('bloc-themes-accueil').hidden = m !== 'themes';
+  if (!$('vue-accueil').hidden) $('vue-videos').hidden = m === 'themes';
+}
+$('b-recent').addEventListener('click', () => choisirModeAccueil('recent'));
+$('b-par-theme').addEventListener('click', () => choisirModeAccueil('themes'));
 function allerAuxVideos(){ if (location.hash === '#videos') route(); else location.hash = 'videos'; }
 /* Lecteur YouTube : chargé seulement au clic (mode sans cookie de YouTube) */
 document.querySelectorAll('.lecteur-yt').forEach(b => {

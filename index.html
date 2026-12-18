@@ -16,6 +16,7 @@
   <button type="button" id="b-menu" class="b-menu" aria-expanded="false" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
   <nav id="menu-principal" aria-label="Menu principal">
     <a href="#accueil" id="nav-accueil">Accueil</a>
+    <a href="#presentation" id="nav-presentation">Présentation</a>
     <div class="menu-deroulant">
       <a href="#themes" id="nav-themes">Les thèmes</a>
       <ul id="sous-menu" class="sous-menu" aria-label="Thèmes"></ul>
@@ -50,31 +51,24 @@
 
 <main>
   <section id="vue-accueil" aria-labelledby="titre-accueil">
-    <div class="intro">
+    <div class="intro intro-seule">
       <div class="intro-texte">
         <h1 id="titre-accueil">Savannah Anselme</h1>
         <div class="duo">
           <img class="grand-logo" src="logo.png" alt="Logo rond Autiste antifasciste" width="300" height="300">
         </div>
-        <div class="bio">
-          <p>Savannah Anselme est une militante engagée pour les droits des personnes handicapées. Diplômée en sciences sociales, elle siège à la CDAPH de la Creuse (commission des droits et de l'autonomie des personnes handicapées). Elle est également représentante des usagers et membre du comité éthique des CH Esquirol et La Valette.</p>
-          <div id="bio-suite" hidden>
-          <p>Sous le pseudo Autiste et antifasciste, elle sensibilise une communauté de plus de 130&nbsp;000 personnes à l'autisme, à la neurodiversité et au handicap. Elle est aussi l'autrice de <em>Celle qui n'est pas venue au monde le jour de sa naissance</em>. Son approche, à la fois politique, sociologique et historique, vise à lutter contre le validisme.</p>
-          <p>Ayant elle-même reçu des diagnostics psychiatriques et été internée à plusieurs reprises, elle s'est formée à la pair-aidance en santé mentale et s'appuie sur son expérience pour mettre en lumière les conséquences de l'institutionnalisation du handicap. Elle alerte aussi sur les risques auxquels sont exposées les personnes handicapées alors que les idées eugénistes gagnent du terrain à travers le monde.</p>
-          </div>
-          <button type="button" id="b-voir-plus" class="voir-plus" aria-expanded="false" aria-controls="bio-suite">Voir plus ▾</button>
-        </div>
         <p id="texte-presentation">Ce site rassemble les vidéos publiées sur le compte Instagram <a href="https://www.instagram.com/autiste_et_antifasciste/">@autiste_et_antifasciste</a> depuis janvier 2022 : <strong id="nb-total">429</strong> vidéos, classées par thème.</p>
-        <p>Pour trouver une vidéo, choisissez un thème, une année ou une durée.</p>
-        <span class="choix-accueil"><a class="bouton" href="#themes">Voir les thèmes</a> <a class="bouton" href="#annees">Voir les années</a> <a class="bouton" href="#durees">Voir une durée</a></span>
-      </div>
-      <div class="intro-video">
-        <h2>Vidéo de présentation</h2>
-        <div id="lecteur-accueil" class="lecteur"></div>
       </div>
     </div>
-    <h2 class="sous-titre">Les thèmes</h2>
-    <ul id="liste-themes" class="themes t1"></ul>
+    <div class="bascule" role="group" aria-label="Choisir l'affichage">
+      <button type="button" id="b-recent" aria-pressed="true">Dernières vidéos</button>
+      <button type="button" id="b-par-theme" aria-pressed="false">Classement par thème</button>
+    </div>
+    <p class="autres-classements">Autres classements : <a href="#annees">par année</a> · <a href="#durees">par durée</a></p>
+    <div id="bloc-themes-accueil" hidden>
+      <h2 class="sous-titre">Les thèmes</h2>
+      <ul id="liste-themes" class="themes t1"></ul>
+    </div>
   </section>
 
   <section id="vue-videos" aria-labelledby="titre-videos" hidden>
@@ -115,6 +109,22 @@
     <p id="compte" class="compte" aria-live="polite"></p>
     <ul id="grille" class="grille style-b"></ul>
     <p id="voir-plus-videos" class="voir-plus-videos" hidden><a class="bouton" href="#videos">Voir plus</a></p>
+  </section>
+  <section id="vue-presentation" aria-labelledby="titre-presentation" hidden>
+    <div class="intro">
+      <div class="intro-texte">
+        <h1 id="titre-presentation">Présentation</h1>
+        <div class="bio">
+          <p>Savannah Anselme est une militante engagée pour les droits des personnes handicapées. Diplômée en sciences sociales, elle siège à la CDAPH de la Creuse (commission des droits et de l'autonomie des personnes handicapées). Elle est également représentante des usagers et membre du comité éthique des CH Esquirol et La Valette.</p>
+          <p>Sous le pseudo Autiste et antifasciste, elle sensibilise une communauté de plus de 130&nbsp;000 personnes à l'autisme, à la neurodiversité et au handicap. Elle est aussi l'autrice de <em>Celle qui n'est pas venue au monde le jour de sa naissance</em>. Son approche, à la fois politique, sociologique et historique, vise à lutter contre le validisme.</p>
+          <p>Ayant elle-même reçu des diagnostics psychiatriques et été internée à plusieurs reprises, elle s'est formée à la pair-aidance en santé mentale et s'appuie sur son expérience pour mettre en lumière les conséquences de l'institutionnalisation du handicap. Elle alerte aussi sur les risques auxquels sont exposées les personnes handicapées alors que les idées eugénistes gagnent du terrain à travers le monde.</p>
+        </div>
+      </div>
+      <div class="intro-video">
+        <h2>Vidéo de présentation</h2>
+        <div id="lecteur-accueil" class="lecteur"></div>
+      </div>
+    </div>
   </section>
   <section id="vue-themes" aria-labelledby="titre-themes" hidden>
     <h1 id="titre-themes">Les thèmes</h1>
