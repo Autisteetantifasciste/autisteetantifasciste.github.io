@@ -257,6 +257,22 @@ $('b-bas').addEventListener('click', () => {
   const enBas = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' });
   enBas(); [200, 600, 1200].forEach(t => setTimeout(enBas, t));
 });
+/* Interviews : description longue repliée, avec « Voir plus » */
+document.querySelectorAll('#vue-interviews article.conf').forEach(art => {
+  const lect = art.querySelector('.lecteur-yt'); if (!lect) return;
+  const desc = document.createElement('div'); desc.className = 'desc';
+  while (lect.nextSibling) desc.appendChild(lect.nextSibling);
+  art.appendChild(desc);
+  if (desc.textContent.trim().length < 250) return;
+  desc.classList.add('replie');
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'voir-plus'; b.textContent = 'Voir plus ▾';
+  b.setAttribute('aria-expanded', 'false');
+  b.addEventListener('click', () => {
+    const ouvert = desc.classList.toggle('replie') === false;
+    b.textContent = ouvert ? 'Voir moins ▴' : 'Voir plus ▾'; b.setAttribute('aria-expanded', ouvert);
+  });
+  art.appendChild(b);
+});
 /* Bouton « Menu » (téléphone) : ouvre ou ferme la liste des pages */
 function fermerMenu(){ document.querySelector('.haut').classList.remove('menu-ouvert'); $('b-menu').setAttribute('aria-expanded', 'false'); }
 $('b-menu').addEventListener('click', () => {
