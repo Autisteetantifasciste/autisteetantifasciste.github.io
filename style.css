@@ -280,3 +280,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .logo-haut img{width:48px;height:48px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--fond)}
 .logo-haut:hover{transform:scale(1.06)}
 @media(max-width:640px){.logo-haut img{width:42px;height:42px}}
+.lecteur-yt .demarrer img{aspect-ratio:16/9;object-fit:cover;max-height:none}
+.lecteur-yt{max-width:640px}

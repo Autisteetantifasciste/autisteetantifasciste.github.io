@@ -356,7 +356,9 @@ function allerAuxVideos(){ if (location.hash === '#videos') route(); else locati
 /* Lecteur YouTube : chargé seulement au clic (mode sans cookie de YouTube) */
 document.querySelectorAll('.lecteur-yt').forEach(b => {
   const id = b.dataset.yt;
-  b.innerHTML = `<button type="button" class="bouton demarrer">${esc(b.dataset.texte || "▶ Voir l'enregistrement")}</button>
+  b.classList.add('lecteur');
+  // Vignette : copie locale (miniatures-yt/) si elle existe, sinon l'image de YouTube
+  b.innerHTML = `<button type="button" class="demarrer"><img src="miniatures-yt/${esc(id)}.jpg" alt="" loading="lazy" width="480" height="360" onerror="if(!this.dataset.e){this.dataset.e=1;this.src='https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg'}else{this.onerror=null;this.src='logo.png'}"><span>${esc(b.dataset.texte || "▶ Voir l'enregistrement")}</span></button>
     <p class="note">La vidéo se lit avec le lecteur de YouTube. <a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>`;
   b.querySelector('button').addEventListener('click', () => {
     b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1" title="Enregistrement de la conférence" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
