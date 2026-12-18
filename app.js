@@ -259,8 +259,8 @@ $('b-bas').addEventListener('click', () => {
   enBas(); [200, 600, 1200].forEach(t => setTimeout(enBas, t));
 });
 /* Interviews : description longue repliée, avec « Voir plus » */
-document.querySelectorAll('#vue-interviews article.conf').forEach(art => {
-  const lect = art.querySelector('.lecteur-yt'); if (!lect) return;
+document.querySelectorAll('#vue-interviews article.conf, #vue-conferences article.conf').forEach(art => {
+  const lect = art.querySelector('.lecteur-yt') || art.querySelector('h2'); if (!lect) return;
   const desc = document.createElement('div'); desc.className = 'desc';
   while (lect.nextSibling) desc.appendChild(lect.nextSibling);
   art.appendChild(desc);

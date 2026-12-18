@@ -283,12 +283,12 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .lecteur-yt .demarrer img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none}
 .lecteur-yt{max-width:640px}
 /* Interviews : vignette entière sous le titre, texte en dessous ; bouton de lecture rond au centre */
-#vue-interviews .lecteur-yt{margin:10px 0 14px}
-#vue-interviews .lecteur-yt .demarrer span{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:0;padding:0;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.92}
-#vue-interviews .lecteur-yt .demarrer span::before{content:"▶";font-size:26px;margin-left:4px}
-#vue-interviews .lecteur-yt .demarrer:hover span{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+#vue-interviews .lecteur-yt,#vue-conferences .lecteur-yt{margin:10px 0 14px}
+#vue-interviews .lecteur-yt .demarrer span,#vue-conferences .lecteur-yt .demarrer span{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:0;padding:0;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.92}
+#vue-interviews .lecteur-yt .demarrer span::before,#vue-conferences .lecteur-yt .demarrer span::before{content:"▶";font-size:26px;margin-left:4px}
+#vue-interviews .lecteur-yt .demarrer:hover span,#vue-conferences .lecteur-yt .demarrer:hover span{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
 .desc.replie{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-#vue-interviews .voir-plus{margin-top:8px}
+#vue-interviews .voir-plus,#vue-conferences .voir-plus{margin-top:8px}
 /* Accueil sans présentation : une seule colonne centrée */
 .intro.intro-seule{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 .intro-seule .intro-texte p{margin-left:auto;margin-right:auto}
