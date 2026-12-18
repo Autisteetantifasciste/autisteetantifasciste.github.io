@@ -320,3 +320,5 @@ main a:not(.bouton):not([class]){color:var(--or)}
 @media(max-width:420px){.compteur .case{min-width:0;flex:1 1 40%;padding:8px 10px}.compteur .case strong{font-size:22px}}
 /* Adresse e-mail toujours sur une seule ligne */
 .adresse{display:inline-block;white-space:nowrap;font-size:clamp(12px,4.2vw,17px);max-width:100%}
+
+.compteur-bas{margin-top:28px}
