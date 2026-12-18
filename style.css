@@ -322,3 +322,6 @@ main a:not(.bouton):not([class]){color:var(--or)}
 .adresse{display:inline-block;white-space:nowrap;font-size:clamp(12px,4.2vw,17px);max-width:100%}
 
 .compteur-bas{margin-top:28px}
+/* Compteurs en bas de page : mauve cendré, texte violet foncé (comme les boutons de bascule) */
+.compteur-bas .case{background:var(--clair);color:#31193B}
+.compteur-bas .case strong{color:#31193B}
