@@ -288,7 +288,7 @@ function route(){
   else if (nom.startsWith('annee/') || nom.startsWith('duree/')) { const [k, val] = nom.split('/'); filtre = { [k]: decodeURIComponent(val || '') }; nom = 'liste'; }
   else if (nom.startsWith('playlist/')) { filtre = { playlist: nom.slice(9) }; nom = 'liste'; }
   else if (nom.startsWith('liste/')) { const m = nom.slice(6).split('/'); theme = decodeURIComponent(m[0] || ''); sous = decodeURIComponent(m[1] || ''); nom = 'liste'; }
-  if (!['accueil','videos','themes','annees','durees','conferences','contact','theme','liste'].includes(nom)) nom = 'accueil';
+  if (!['accueil','videos','themes','annees','durees','conferences','interviews','contact','theme','liste'].includes(nom)) nom = 'accueil';
   // Page « liste seule » (clic sur un sous-thème) : seulement les vidéos, sans la recherche ni les filtres
   const seule = nom === 'liste';
   $('vue-videos').classList.toggle('liste-seule', seule);
@@ -346,7 +346,8 @@ function route(){
   $('vue-groupes').hidden = nom !== 'annees' && nom !== 'durees';
   $('vue-conferences').hidden = nom !== 'conferences';
   $('vue-contact').hidden = nom !== 'contact';
-  for (const n of ['accueil','videos','themes','conferences','contact']){
+  $('vue-interviews').hidden = nom !== 'interviews';
+  for (const n of ['accueil','videos','themes','conferences','interviews','contact']){
     if (n === nom) $('nav-' + n).setAttribute('aria-current', 'page'); else $('nav-' + n).removeAttribute('aria-current');
   }
   window.scrollTo(0, 0);
@@ -355,7 +356,7 @@ function allerAuxVideos(){ if (location.hash === '#videos') route(); else locati
 /* Lecteur YouTube : chargé seulement au clic (mode sans cookie de YouTube) */
 document.querySelectorAll('.lecteur-yt').forEach(b => {
   const id = b.dataset.yt;
-  b.innerHTML = `<button type="button" class="bouton demarrer">▶ Voir l'enregistrement</button>
+  b.innerHTML = `<button type="button" class="bouton demarrer">${esc(b.dataset.texte || "▶ Voir l'enregistrement")}</button>
     <p class="note">La vidéo se lit avec le lecteur de YouTube. <a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>`;
   b.querySelector('button').addEventListener('click', () => {
     b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1" title="Enregistrement de la conférence" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
