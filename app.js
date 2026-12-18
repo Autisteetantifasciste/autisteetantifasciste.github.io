@@ -447,7 +447,7 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
     v.texte = simple([v.titre, v.theme, v.sous_theme, v.mots_cles, v.description, v.legende || ''].join(' ')); v.s = secondes(v.duree); v.groupe = groupeDuree(v.s); v.annee = (v.date || '').slice(0, 4);
     return v;
   });
-  $('nb-total').textContent = videos.length;
+  if ($('nb-total')) $('nb-total').textContent = videos.length;
   remplirCompteurs();
   remplirFiltres(); majSousThemes(); afficher();
   const pres = videos.find(v => v.numero === VIDEO_ACCUEIL);
