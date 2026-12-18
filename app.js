@@ -422,8 +422,8 @@ function remplirCompteurs(){
   const h = Math.floor(total / 3600), m = Math.round((total % 3600) / 60);
   const cases = [[nombreFr(videos.length), 'vidéos'], [`${h} h ${String(m).padStart(2, '0')}`, 'de contenu']];
   const ab = abonnes.filter(a => a.n > 0);
-  ab.forEach(a => cases.push([a.aff || nombreFr(a.n), (a.nom === 'Patreon' ? 'soutiens ' : 'abonnés ') + a.nom]));
-  if (ab.length > 1) { const t = ab.reduce((t, a) => t + a.n, 0); cases.push([t >= 10000 ? (Math.round(t / 100) / 10).toLocaleString('fr-FR') + ' k' : nombreFr(t), 'abonnés au total']); }
+  // Seul le total des abonnés est affiché (choix du 18/12/2026)
+  if (ab.length) { const t = ab.reduce((t, a) => t + a.n, 0); cases.push([t >= 10000 ? (Math.round(t / 100) / 10).toLocaleString('fr-FR') + ' k' : nombreFr(t), 'abonnés au total']); }
   document.querySelectorAll('.compteur').forEach(c => {
     c.innerHTML = cases.map(([n, l]) => `<span class="case"><strong>${esc(n)}</strong><span>${esc(l)}</span></span>`).join('');
   });
