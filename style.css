@@ -325,3 +325,6 @@ main a:not(.bouton):not([class]){color:var(--or)}
 /* Compteurs en bas de page : mauve cendré, texte violet foncé (comme les boutons de bascule) */
 .compteur-bas .case{background:var(--clair);color:#31193B}
 .compteur-bas .case strong{color:#31193B}
+/* Texte des boutons centré, même sur deux lignes */
+.bouton{text-align:center;justify-content:center}
+.contact .bouton{display:inline-flex;align-items:center;justify-content:center;text-align:center}
