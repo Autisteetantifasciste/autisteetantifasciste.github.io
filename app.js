@@ -13,7 +13,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 
 let videos = [];
-const etat = { mot:'', theme:'', sous:'', annee:'', duree:'', recent:true };
+const etat = { mot:'', theme:'', sous:'', annee:'', duree:'', ordre:'recent' };
 const simple = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 if (!/github\.io$/.test(location.hostname)) $('apercu').hidden = false;
@@ -161,7 +161,8 @@ function filtrer(){
     (!etat.sous || v.sousPaires.some(p => p.t === etat.theme && p.s === etat.sous)) &&
     (!etat.annee || v.annee === etat.annee) &&
     (!etat.duree || v.groupe === etat.duree)
-  ).sort((a, b) => (etat.recent ? -1 : 1) * (a.date.localeCompare(b.date) || (+a.numero) - (+b.numero)));
+  ).sort((a, b) => etat.ordre === 'vues' ? (b.vues ?? -1) - (a.vues ?? -1) || b.date.localeCompare(a.date)
+    : (etat.ordre === 'recent' ? -1 : 1) * (a.date.localeCompare(b.date) || (+a.numero) - (+b.numero)));
 }
 let affichees = [];
 function afficher(){
@@ -172,10 +173,10 @@ function afficher(){
       <span class="corps">
         <span class="titre">${esc(v.titre || 'Vidéo du ' + texteDate(v.date))}</span>
         ${v.description ? `<span class="resume">${esc(v.description)}</span>` : ''}
-        <span class="meta">${etat.playlist ? 'Partie ' + (i + 1) + ' · ' : ''}${esc(texteDate(v.date))}</span>
+        <span class="meta">${etat.playlist ? 'Partie ' + (i + 1) + ' · ' : ''}${esc(texteDate(v.date))}${etat.ordre === 'vues' && v.vues != null ? ' · ' + nombreFr(v.vues) + ' vues' : ''}</span>
         <span class="etiquettes">${v.themes.map(t => `<span class="pastille lien-theme" data-theme="${esc(t)}" title="Voir le thème « ${esc(t)} »">${esc(t)}</span>`).join('')}</span>
       </span></button></li>`).join('');
-  $('b-ordre').textContent = etat.recent ? "Ordre : plus récentes d'abord" : "Ordre : plus anciennes d'abord";
+  $('b-ordre').textContent = { recent: "Ordre : plus récentes d'abord", ancien: "Ordre : plus anciennes d'abord", vues: "Ordre : plus vues d'abord" }[etat.ordre];
   ['f-mot', 'f-theme', 'f-sous-theme', 'f-annee', 'f-duree'].forEach(id => $(id).classList.toggle('actif', !!$(id).value));
 }
 $('grille').addEventListener('click', e => {
@@ -193,7 +194,7 @@ $('f-theme').addEventListener('change', e => { etat.theme = e.target.value; etat
 $('f-sous-theme').addEventListener('change', e => { etat.sous = e.target.value; afficher(); });
 $('f-annee').addEventListener('change', e => { etat.annee = e.target.value; afficher(); });
 $('f-duree').addEventListener('change', e => { etat.duree = e.target.value; afficher(); });
-$('b-ordre').addEventListener('click', () => { etat.recent = !etat.recent; afficher(); });
+$('b-ordre').addEventListener('click', () => { etat.ordre = { recent: 'ancien', ancien: 'vues', vues: 'recent' }[etat.ordre]; afficher(); });
 $('filtres').addEventListener('reset', () => { setTimeout(() => { Object.assign(etat, { mot:'', theme:'', sous:'', annee:'', duree:'' }); majSousThemes(); afficher(); }); });
 $('sous-menu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -351,8 +352,8 @@ function route(){
   const apercu = nom === 'accueil';
   $('vue-videos').classList.toggle('apercu-accueil', apercu);
   $('voir-plus-videos').hidden = !apercu;
-  if (apercu && videos.length && (etat.mot || etat.theme || etat.annee || etat.duree || !etat.recent)) {
-    Object.assign(etat, { mot:'', theme:'', sous:'', annee:'', duree:'', recent:true }); $('filtres').reset();
+  if (apercu && videos.length && (etat.mot || etat.theme || etat.annee || etat.duree || etat.ordre !== 'recent')) {
+    Object.assign(etat, { mot:'', theme:'', sous:'', annee:'', duree:'', ordre:'recent' }); $('filtres').reset();
     setTimeout(() => { majSousThemes(); afficher(); });
   }
   $('vue-accueil').hidden = nom !== 'accueil';
@@ -444,7 +445,7 @@ fetch(SOURCE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.st
     v.sous = v.sousPaires.map(p => p.s);
     v.theme = v.themes.join(' / '); v.sous_theme = v.sous.join(' / ');
     v.description = nettoyer(v.description); v.mots_cles = nettoyer(v.mots_cles);
-    v.texte = simple([v.titre, v.theme, v.sous_theme, v.mots_cles, v.description, v.legende || ''].join(' ')); v.s = secondes(v.duree); v.groupe = groupeDuree(v.s); v.annee = (v.date || '').slice(0, 4);
+    v.texte = simple([v.titre, v.theme, v.sous_theme, v.mots_cles, v.description, v.legende || ''].join(' ')); v.s = secondes(v.duree); v.groupe = groupeDuree(v.s); v.annee = (v.date || '').slice(0, 4); v.vues = /^\d+$/.test(v.vues || '') ? +v.vues : null;
     return v;
   });
   if ($('nb-total')) $('nb-total').textContent = videos.length;
