@@ -343,7 +343,7 @@ function route(){
       majSousThemes(); afficher(); majPlaylists(theme, sous);
     }
     derniereListe = location.hash;
-  } else $('titre-videos').textContent = nom === 'accueil' ? 'Les dernières vidéos' : 'Toutes les vidéos';
+  } else $('titre-videos').textContent = nom === 'accueil' ? (modeAccueil === 'vues' ? 'Les vidéos les plus vues' : 'Les dernières vidéos') : 'Toutes les vidéos';
   if (nom === 'theme' && videos.length) {
     if (!videos.some(v => v.themes.includes(theme))) nom = 'accueil'; else remplirPageTheme(theme);
   }
@@ -352,8 +352,9 @@ function route(){
   const apercu = nom === 'accueil';
   $('vue-videos').classList.toggle('apercu-accueil', apercu);
   $('voir-plus-videos').hidden = !apercu;
-  if (apercu && videos.length && (etat.mot || etat.theme || etat.annee || etat.duree || etat.ordre !== 'recent')) {
-    Object.assign(etat, { mot:'', theme:'', sous:'', annee:'', duree:'', ordre:'recent' }); $('filtres').reset();
+  const ordreAccueil = modeAccueil === 'vues' ? 'vues' : 'recent';
+  if (apercu && videos.length && (etat.mot || etat.theme || etat.annee || etat.duree || etat.ordre !== ordreAccueil)) {
+    Object.assign(etat, { mot:'', theme:'', sous:'', annee:'', duree:'', ordre:ordreAccueil }); $('filtres').reset();
     setTimeout(() => { majSousThemes(); afficher(); });
   }
   $('vue-accueil').hidden = nom !== 'accueil';
@@ -378,11 +379,17 @@ function choisirModeAccueil(m){
   modeAccueil = m;
   $('b-recent').setAttribute('aria-pressed', m === 'recent');
   $('b-par-theme').setAttribute('aria-pressed', m === 'themes');
+  $('b-vues').setAttribute('aria-pressed', m === 'vues');
   $('bloc-themes-accueil').hidden = m !== 'themes';
-  if (!$('vue-accueil').hidden) $('vue-videos').hidden = m === 'themes';
+  if (!$('vue-accueil').hidden) {
+    $('vue-videos').hidden = m === 'themes';
+    if (m !== 'themes') { etat.ordre = m === 'vues' ? 'vues' : 'recent'; afficher(); }
+    $('titre-videos').textContent = m === 'vues' ? 'Les vidéos les plus vues' : 'Les dernières vidéos';
+  }
 }
 $('b-recent').addEventListener('click', () => choisirModeAccueil('recent'));
 $('b-par-theme').addEventListener('click', () => choisirModeAccueil('themes'));
+$('b-vues').addEventListener('click', () => choisirModeAccueil('vues'));
 function allerAuxVideos(){ if (location.hash === '#videos') route(); else location.hash = 'videos'; }
 /* Lecteur YouTube : chargé seulement au clic (mode sans cookie de YouTube) */
 document.querySelectorAll('.lecteur-yt').forEach(b => {
